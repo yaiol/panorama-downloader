@@ -81,6 +81,7 @@ Not every panorama can be had: some older ones are no longer served in a form th
 - **Full-size downloads** - one stitched picture per panorama, up to 16,384 pixels wide, in JPEG, PNG or WebP, or smaller if you prefer.
 - **Tagged for 360°** - a JPEG carries the position, direction, date, copyright and the 360° mark; a separate metadata file is optional.
 - **Your file names** - a pattern built from the ID, the position and the date. Existing files are never overwritten.
+- **Destinations** - keep several folders, each with its own file names and, if you like, a sub-folder per city, and pick one from a list. Finding the city's name sends the panorama's position to Photon, only for destinations with that option on.
 - **360° viewer** - look around before or after downloading, switch between four views including little planet and crystal ball, and save what you see.
 - **Cube faces** - cut a saved panorama into six square pictures.
 - **Your panoramas on a map** - see saved pictures where they were taken and export those places as GeoJSON.
@@ -119,7 +120,7 @@ A Cargo workspace of two crates: the **engine** (everything that is not the wind
 |-------|-----------|
 | UI | Dioxus 0.7 on the system WebView |
 | Maps | MapLibre GL JS with OpenFreeMap tiles (OpenStreetMap data) |
-| Place search | Photon |
+| Place search and city names | Photon (OpenStreetMap data) |
 | Street paths | OSRM, on the FOSSGIS routing server |
 | 360° viewer | WebGL |
 | Pictures | the `image` crate |
@@ -137,7 +138,7 @@ Points are spread over the shape you drew, more or fewer according to the densit
 <details>
 <summary><b>How a download runs</b></summary>
 
-The engine first reads what the service says about a panorama: its size, position and date. The picture usually arrives in small tiles, several at a time, which are joined; some uploaded pictures come as a single file. It is then resized if you asked for it, and encoded. Tags are added to a JPEG. The file is written under a temporary name and renamed once complete, so stopping never leaves half a picture under its final name.
+The engine first reads what the service says about a panorama: its size, position and date. If the destination wants a sub-folder per city, the city is then looked up from the position, one request a second at the most; if that lookup fails, so does the panorama, and where there is no city the file goes into the destination folder itself. The picture usually arrives in small tiles, several at a time, which are joined; some uploaded pictures come as a single file. It is then resized if you asked for it, and encoded. Tags are added to a JPEG. The file is written under a temporary name and renamed once complete, so stopping never leaves half a picture under its final name.
 
 </details>
 
@@ -145,7 +146,7 @@ The engine first reads what the service says about a panorama: its size, positio
 
 ## License
 
-The map views use [MapLibre GL JS](https://maplibre.org), included under its [BSD 3-Clause licence](app/assets/map/maplibre-gl-LICENSE.txt). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+The map views use [MapLibre GL JS](https://maplibre.org), included under its [BSD 3-Clause licence](app/assets/map/maplibre-gl-LICENSE.txt). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. The Google logo icons are from the Logos set by [Streamline](https://github.com/webalys-hq/streamline-vectors), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Panorama Downloader is not affiliated with or endorsed by Google. The pictures belong to their owners and to the service that hosts them: check its terms before you download or use them.
 
