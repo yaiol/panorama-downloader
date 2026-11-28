@@ -1,0 +1,19 @@
+[package]
+name = "panorama-downloader-engine"
+version = "0.1.0"
+edition = "2024"
+
+# ⚠ The library name is FIXED at `engine`, whatever the package is called: the package name
+# carries the app id and changes on scaffold, and a crate name is a code identifier, so letting it
+# vary would rewrite `.rs` source on every rename. The app imports it as `engine::…`.
+[lib]
+name = "engine"
+
+[dependencies]
+base64 = "0.23.1"
+kamadak-exif = "0.6"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+ureq = "3.4.2"
+

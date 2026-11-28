@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* App-specific, non-token styles only. The palette and every shared class come from the catalog
+   CSS files that load before this one. */
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--uis-bg);
+  color: var(--uis-text);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A view takes the whole height under the header, whatever the window's size: nothing here counts the header's pixels. */
+.workspace { display: flex; flex-direction: column; padding: 16px 20px; }
+
+/* The view: what to download (left) and how (right); one column when the window is narrow. */
+.pn-layout { display: grid; flex: 1 0 auto; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .pn-layout { grid-template-columns: minmax(0, 1fr); } }
+.pn-main { display: flex; flex-direction: column; gap: 10px; align-self: stretch; min-width: 0; }
+/* What each view is made of. Its height is the room left, never what it holds (so a long list scrolls inside it);
+   in a small window it keeps a usable height and the page scrolls. */
+.pn-list-view, .pn-area, .pn-lib { flex: 1 0 0; min-width: 0; min-height: 460px; contain: size; }
+.pn-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pn-problem { color: var(--uis-danger, #d33); }
+.pn-status { display: flex; justify-content: space-between; gap: 12px; color: var(--uis-text-dim); }
+.pn-bar { height: 6px; border-radius: 3px; background: var(--uis-border); overflow: hidden; }
+.pn-bar-fill { height: 100%; background-color: var(--uis-accent); }
+
+/* The list view: the Download line, then the rows, which take the room left and scroll inside it. */
+.pn-list-view { display: flex; flex-direction: column; gap: 10px; }
+.pn-list { border: 1px solid var(--uis-border); border-radius: 8px; }
+.pn-list-row { cursor: default; }
+.pn-list-empty { margin: 0; padding: 32px 24px; text-align: center; color: var(--uis-text-mute); }
+
+/* The search tab: two panels side by side, the map on the left and everything else (the search's settings, the account,
+   the buttons, the results) on the right. One column when the window is narrow. */
+.pn-layout-full { display: grid; flex: 1 0 auto; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.pn-area { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 16px; }
+@media (max-width: 760px) { .pn-area { flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; contain: none; } }
+.pn-area-left { min-width: 0; min-height: 0; }
+.pn-area-right { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+.pn-map { position: relative; height: 100%; min-height: 340px; border: 1px solid var(--uis-border); border-radius: 8px; overflow: hidden; }
+/* The place search in the header, and the lines of its list. */
+.pn-place-header { max-width: 360px; }
+.pn-place { display: flex; flex-direction: column; min-width: 0; }
+.pn-place > * { overflow: hidden; text-overflow: ellipsis; }
+.pn-place-around { font-size: 11px; color: var(--uis-text-dim); }
+/* Where the map's bar of buttons sits, and the shadow that lifts it off the map; the buttons are the catalog's. */
+.pn-map-tools { position: absolute; left: 8px; top: 8px; z-index: 2; display: flex; border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+.pn-area-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pn-area-field { display: flex; align-items: center; gap: 8px; }
+.pn-area-estimate { color: var(--uis-text-dim); }
+.pn-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--uis-border); border-radius: 8px; }
+.pn-row-icon { display: flex; flex: none; }
+.pn-row.ok .pn-row-icon { color: var(--uis-accent); }
+.pn-found { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-height: 120px; overflow-y: auto; padding-right: 4px; }
+.pn-row-thumb { flex: none; width: 80px; height: 64px; object-fit: cover; border-radius: 4px; background-color: color-mix(in srgb, currentColor 8%, transparent); }
+.pn-row-btn { display: flex; flex: none; padding: 6px; border: 0; border-radius: 6px; background: transparent; color: var(--uis-text-dim); cursor: pointer; }
+.pn-row-btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); color: var(--uis-text, inherit); }
+/* The larger picture of the row under the pointer, in a lower corner where it never covers the small one that opened
+   it: on the left in the search (over the map), on the right where the small pictures are on the left (the list, and the
+   search's one-column layout). */
+.pn-preview { position: fixed; left: 24px; bottom: 24px; width: 480px; max-width: 48vw; border-radius: 6px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); z-index: 50; pointer-events: none; }
+.pn-preview-right { left: auto; right: 24px; }
+@media (max-width: 760px) { .pn-preview { left: auto; right: 24px; max-width: 60vw; } }
+.pn-row-text { flex: 1; min-width: 0; }
+.pn-row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-row-sub { color: var(--uis-text-dim); font-size: 12px; overflow-wrap: anywhere; }
+.pn-note { color: var(--uis-text-mute); font-size: 12px; margin: 8px 0 0; }
+.pn-options { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.pn-options-title { margin: 0 0 2px; font-size: 14px; }
+.pn-pick { display: flex; gap: 8px; }
+
+/* The 360° viewer: a view of the app, filling the whole content area under the header (the settings page opens above it). */
+/* It is dark in both themes: the colour roles its buttons and its empty state read are set here, for the dark. */
+.pn-viewer { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; background: #111; overflow: hidden; color: #eee;
+  --uis-text: #fff; --uis-text-dim: #d6d8de; --uis-text-mute: #a9adb8; --uis-s-hov: rgba(255, 255, 255, 0.14); --uis-accent: #a49cff; }
+.pn-viewer-empty { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.pn-viewer-bar { display: flex; align-items: center; gap: 12px; padding: 6px 10px; background: rgba(0, 0, 0, 0.5); }
+.pn-viewer-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-viewer-hint { font-size: 12px; opacity: 0.7; }
+.pn-viewer-stage { position: relative; flex: 1; min-height: 0; }
+.pn-viewer-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.pn-viewer-note { position: absolute; top: 50%; left: 0; right: 0; text-align: center; }
+.pn-viewer-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px 10px; background: rgba(255, 255, 255, 0.08); }
+.pn-viewer-zoom { width: 130px; }
+/* The viewer's small map, over the picture's lower right corner. */
+.pn-viewer-place { position: absolute; right: 10px; bottom: 10px; z-index: 2; width: 360px; max-width: calc(100% - 20px); border-radius: 8px; overflow: hidden; background: #f2f2f2; color: #444; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45); }
+.pn-viewer-map { height: 230px; }
+.pn-viewer-place-line { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; font-size: 13px; }
+.pn-viewer-link { border: 0; padding: 0; background: none; color: #222; font: inherit; text-decoration: underline; cursor: pointer; }
+.pn-viewer-eye { width: 96px; height: 96px; pointer-events: none; }
+.pn-viewer-eye path { fill: rgba(66, 120, 230, 0.32); stroke: rgba(66, 120, 230, 0.75); stroke-width: 1.5; }
+.pn-viewer-eye circle { fill: #3b78e7; stroke: #fff; stroke-width: 2.5; }
+
+/* The Map tab: the folder's panoramas as points, and the details of the one picked. */
+.pn-lib { display: flex; flex-direction: column; gap: 10px; }
+.pn-lib-bar { display: flex; align-items: center; gap: 8px; }
+.pn-lib-count { flex: 1; color: var(--uis-text-dim); }
+.pn-lib-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; flex: 1; min-height: 0; }
+@media (max-width: 760px) { .pn-lib-body { grid-template-columns: minmax(0, 1fr); } }
+.pn-lib-left { position: relative; min-width: 0; min-height: 0; }
+.pn-lib-tools { position: absolute; left: 8px; bottom: 34px; z-index: 2; display: flex; gap: 6px; }
+.pn-lib-right { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; overflow-y: auto; }
+.pn-lib-nav { display: flex; align-items: center; gap: 6px; }
+.pn-lib-pos { flex: 1; text-align: right; color: var(--uis-text-dim); }
+.pn-lib-preview { width: 100%; flex: none; display: grid; place-items: center; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 6px; background-color: color-mix(in srgb, currentColor 8%, transparent); }
+.pn-lib-actions { display: flex; align-items: center; gap: 4px; }
+.pn-lib-note { color: var(--uis-text-dim); }
+.pn-lib-info { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; }
+.pn-lib-info dt { color: var(--uis-text-dim); }
+.pn-lib-info dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
