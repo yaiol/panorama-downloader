@@ -63,7 +63,6 @@
   "stPanoRowQueued": "U redu čekanja",
   "stPanoRowLooking": "Analiziram…",
   "msgPanoCopyright": "Slike pripadaju njihovim vlasnicima i usluzi koja ih ugošćuje. Provjerite njihove uvjete prije nego što ih upotrijebite.",
-  "errPanoFolder": "Prvo odaberite mapu.",
   "errPanoPattern": "Ovo ime datoteke daje isto ime nekoliko slika: stavite %p% ili %i% u njega.",
   "errPanoNotAnId": "Nije ID panorame i ne sadrži poveznicu na nju.",
   "errPanoShortLink": "Ova kratka poveznica ne vodi do panorame. Zalijepite poveznicu Street View lokacije ili njezin ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Poništi",
   "tipPanoAreaClear": "Očisti",
   "btnPanoMapNew": "Nove",
-  "btnPanoMapAll": "Sve"
+  "btnPanoMapAll": "Sve",
+  "tabStgDestinations": "Odredišta",
+  "lblDstName": "Naziv",
+  "lblDstPreview": "Primjer",
+  "btnMngNew": "Novo",
+  "btnMngDuplicate": "Dupliciraj",
+  "btnMngDelete": "Izbriši",
+  "msgMngReorderHint": "Povucite stavku za promjenu redoslijeda. Isti redoslijed koristi se u popisima prozora.",
+  "tipMainEditDestinations": "Uredi odredišta",
+  "lblMainDestPick": "Odaberite odredište…",
+  "tipMainFolder": "Mapa u koju idu preuzimanja",
+  "lblDstCityFolder": "Podmapa po gradu",
+  "msgDstCityFolderHint": "Svaka panorama ide u mapu nazvanu po svom gradu. Da bi se pronašlo ime, njegova pozicija se šalje Photon-u (OpenStreetMap podaci). Tamo gdje nema grada, datoteka ide u samu odredišnu mapu.",
+  "errPanoCity": "Naziv grada nije se mogao pronaći."
 }

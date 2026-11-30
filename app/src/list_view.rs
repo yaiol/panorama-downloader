@@ -8,6 +8,7 @@ use crate::links;
 use crate::list::{self, Entry, Larger, Look};
 use crate::view::{error_text, jpeg_address, show_in_folder};
 use crate::viewer::{Pano, ViewSource};
+use crate::settings::Places;
 use dioxus::prelude::*;
 use dioxus_free_icons::{
     Icon,
@@ -152,13 +153,8 @@ impl ListState {
         if lines.is_empty() {
             return;
         }
-        let problem = if opts.dir.trim().is_empty() {
-            Some(i18n::t(lang, "errPanoFolder"))
-        } else {
-            engine::job::check(&opts, lines.len()).map(|e| error_text(lang, &e))
-        };
-        if let Some(text) = problem {
-            self.message.set(text);
+        if let Some(e) = engine::job::check(&opts, lines.len()) {
+            self.message.set(error_text(lang, &e));
             return;
         }
         self.message.set(String::new());
@@ -193,7 +189,7 @@ impl ListState {
 /// The header's buttons of this view: add from the clipboard, remove the downloaded rows, then download (stop, while
 /// a download runs).
 #[component]
-pub fn ListButtons(lang: String, list: ListState, options: Signal<Options>) -> Element {
+pub fn ListButtons(lang: String, list: ListState, options: Signal<Options>, places: Signal<Places>) -> Element {
     let (add, clear) = (i18n::t(&lang, "tipPanoListAdd"), i18n::t(&lang, "tipPanoListClear"));
     let (download, stop) = (i18n::t(&lang, "btnPanoDownload"), i18n::t(&lang, "btnPanoStop"));
     let any_saved = list.rows.read().iter().any(|r| r.saved().is_some());
@@ -201,7 +197,7 @@ pub fn ListButtons(lang: String, list: ListState, options: Signal<Options>) -> E
     let nothing = wanted.is_empty();
     let start = {
         let lang = lang.clone();
-        move |_| list.start(wanted.clone(), options.peek().clone(), &lang)
+        move |_| list.start(wanted.clone(), places.peek().apply(options.peek().clone()), &lang)
     };
     rsx! {
         div { class: "uis-barh-grp",
@@ -285,7 +281,7 @@ fn live(lang: &str, id: u64, running: bool, batch: &[u64], s: &Snapshot) -> Live
 }
 
 #[component]
-pub fn ListView(lang: String, list: ListState, options: Signal<Options>, pano: Pano) -> Element {
+pub fn ListView(lang: String, list: ListState, options: Signal<Options>, places: Signal<Places>, pano: Pano) -> Element {
     let t = |key: &str| i18n::t(&lang, key);
     let running = list.busy();
     let rows = list.rows.read().clone();
@@ -327,6 +323,7 @@ pub fn ListView(lang: String, list: ListState, options: Signal<Options>, pano: P
                         row,
                         list,
                         options,
+                        places,
                         pano,
                         quality,
                     }
@@ -339,7 +336,7 @@ pub fn ListView(lang: String, list: ListState, options: Signal<Options>, pano: P
 
 /// One panorama: its small picture, what it is, what is happening to it or became of it, and its buttons.
 #[component]
-fn ListRow(lang: String, row: Entry, live: Live, list: ListState, options: Signal<Options>, pano: Pano, quality: u8) -> Element {
+fn ListRow(lang: String, row: Entry, live: Live, list: ListState, options: Signal<Options>, places: Signal<Places>, pano: Pano, quality: u8) -> Element {
     let t = |key: &str| i18n::t(&lang, key);
     // What the cube button says happened.
     let cube_note = use_signal(String::new);
@@ -464,7 +461,7 @@ fn ListRow(lang: String, row: Entry, live: Live, list: ListState, options: Signa
                             if retry_look {
                                 list.set_look(id, Look::Queued);
                             } else {
-                                list.start(vec![id], options.peek().clone(), &lang);
+                                list.start(vec![id], places.peek().apply(options.peek().clone()), &lang);
                             }
                         }
                     },

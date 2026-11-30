@@ -63,7 +63,6 @@
   "stPanoRowQueued": "W kolejce",
   "stPanoRowLooking": "Analizowanie…",
   "msgPanoCopyright": "Zdjęcia należą do ich właścicieli oraz do usługi, która je hostuje. Sprawdź ich warunki przed użyciem.",
-  "errPanoFolder": "Najpierw wybierz folder.",
   "errPanoPattern": "Ta nazwa pliku nadaje tę samą nazwę kilku zdjęciom: umieść w niej %p% lub %i%.",
   "errPanoNotAnId": "To nie jest ID panoramy i nie zawiera linku do niej.",
   "errPanoShortLink": "Ten krótki link nie prowadzi do panoramy. Wklej link do miejsca w Street View lub jego ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Cofnij",
   "tipPanoAreaClear": "Wyczyść",
   "btnPanoMapNew": "Nowe",
-  "btnPanoMapAll": "Wszystkie"
+  "btnPanoMapAll": "Wszystkie",
+  "tabStgDestinations": "Miejsca docelowe",
+  "lblDstName": "Nazwa",
+  "lblDstPreview": "Przykład",
+  "btnMngNew": "Nowy",
+  "btnMngDuplicate": "Duplikuj",
+  "btnMngDelete": "Usuń",
+  "msgMngReorderHint": "Przeciągnij wpis, aby zmienić kolejność. Ta sama kolejność jest używana na listach okna.",
+  "tipMainEditDestinations": "Edytuj miejsca docelowe",
+  "lblMainDestPick": "Wybierz cel podróży…",
+  "tipMainFolder": "Folder, do którego trafiają pobrane pliki",
+  "lblDstCityFolder": "Podfolder na miasto",
+  "msgDstCityFolderHint": "Każda panorama trafia do folderu nazwanego na cześć jej miasta. Aby znaleźć nazwę, jej pozycja jest wysyłana do Photon (dane OpenStreetMap). Tam, gdzie nie ma miasta, plik trafia do samego folderu docelowego.",
+  "errPanoCity": "Nie można było wyszukać nazwy miasta."
 }

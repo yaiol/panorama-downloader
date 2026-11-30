@@ -3,6 +3,7 @@
 //! The engine never calls the window back. A batch runs on one thread and writes into `Progress`; the window
 //! reads `Progress::snapshot` on a timer. Stopping is one flag.
 
+use crate::city;
 use crate::error::{ErrKind, PanoError, unsupported};
 use crate::ids::{self, Kind};
 use crate::library;
@@ -45,10 +46,16 @@ pub struct Delay {
 #[derive(Clone, PartialEq, Debug, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Options {
+    /// Where and under what name: the picked destination's, put here when a download starts, so never saved with these.
     /// The folder the pictures go in.
+    #[serde(skip)]
     pub dir: String,
     /// The file name, from tokens (`tokens::expand`).
+    #[serde(skip, default = "default_pattern")]
     pub pattern: String,
+    /// Each picture goes into a sub-folder of `dir` named after its town.
+    #[serde(skip)]
+    pub city_folder: bool,
     pub zoom: u32,
     pub format: Format,
     /// JPEG quality, 1-100.
@@ -68,11 +75,16 @@ pub struct Options {
     pub skip_errors: bool,
 }
 
+fn default_pattern() -> String {
+    tokens::DEFAULT_PATTERN.to_owned()
+}
+
 impl Default for Options {
     fn default() -> Self {
         Self {
             dir: String::new(),
-            pattern: tokens::DEFAULT_PATTERN.to_owned(),
+            pattern: default_pattern(),
+            city_folder: false,
             zoom: 5,
             format: Format::Jpg,
             quality: 85,
@@ -347,7 +359,7 @@ fn download_one(id: &str, index: usize, opts: &Options, net: &Net, progress: &Pr
     let meta = meta::parse(id, &body)?;
     let grid = meta::grid(&meta, opts.zoom);
 
-    let target = target_path(opts, &meta, index, grid.zoom);
+    let target = target_path(opts, &meta, index, grid.zoom, net, abort)?;
     if target.exists() {
         return Err(PanoError::new(ErrKind::Exists, target.display().to_string()));
     }
@@ -373,7 +385,7 @@ fn download_reference(id: &str, address: &str, index: usize, opts: &Options, net
     let meta = meta::parse(id, &body)?;
     let grid = meta::grid(&meta, opts.zoom);
 
-    let target = target_path(opts, &meta, index, grid.zoom);
+    let target = target_path(opts, &meta, index, grid.zoom, net, abort)?;
     if target.exists() {
         return Err(PanoError::new(ErrKind::Exists, target.display().to_string()));
     }
@@ -513,9 +525,19 @@ fn finish(id: &str, meta: &Meta, mut picture: RgbImage, zoom: u32, target: &Path
     Ok(Saved { path: target.to_path_buf(), width, height, bytes: bytes.len() as u64, lat: meta.lat, lng: meta.lng, date: meta.date })
 }
 
-fn target_path(opts: &Options, meta: &Meta, index: usize, zoom: u32) -> PathBuf {
+/// Where one panorama is saved. With a sub-folder per city the town is asked first, before any tile is fetched.
+fn target_path(opts: &Options, meta: &Meta, index: usize, zoom: u32, net: &Net, abort: &AtomicBool) -> Result<PathBuf, PanoError> {
+    let town = if opts.city_folder { city::folder_at(meta.lat, meta.lng, net, abort)? } else { None };
+    Ok(file_in(opts, town.as_deref(), meta, index, zoom))
+}
+
+/// The folder (with the town's sub-folder, when there is one) and the name the pattern gives.
+fn file_in(opts: &Options, town: Option<&str>, meta: &Meta, index: usize, zoom: u32) -> PathBuf {
     let fields = Fields { index, pano_id: &meta.pano_id, lat: meta.lat, lng: meta.lng, elevation: meta.elevation, heading: meta.heading, zoom, date: meta.date };
-    Path::new(opts.dir.trim()).join(format!("{}.{}", tokens::expand(&opts.pattern, &fields), opts.format.ext()))
+    let mut path = PathBuf::from(opts.dir.trim());
+    path.extend(town);
+    path.push(format!("{}.{}", tokens::expand(&opts.pattern, &fields), opts.format.ext()));
+    path
 }
 
 fn fetch_tiles(meta: &Meta, grid: &meta::Grid, opts: &Options, net: &Net, progress: &Progress, abort: &AtomicBool) -> Result<Vec<Vec<u8>>, PanoError> {
@@ -712,13 +734,15 @@ mod tests {
     fn live_one_small_panorama() {
         let dir = std::env::temp_dir().join("pnrd-live");
         let _ = std::fs::remove_dir_all(&dir);
-        let o = Options { dir: dir.display().to_string(), zoom: 1, sidecar: true, ..Options::default() };
+        let o = Options { dir: dir.display().to_string(), zoom: 1, sidecar: true, city_folder: true, ..Options::default() };
         let p = Progress::default();
         run(&["My-1UvpeAVsH8LPRYRmXng".to_owned()], &o, &p, &AtomicBool::new(false));
         let s = p.snapshot();
         let saved = s.outcomes[0].result.as_ref().unwrap_or_else(|e| panic!("{e:?}"));
         println!("saved {} ({}x{}, {} bytes) at {:.5},{:.5}", saved.path.display(), saved.width, saved.height, saved.bytes, saved.lat, saved.lng);
         assert_eq!((saved.width, saved.height), (832, 416));
+        // In the town's own folder (the sample is in a town).
+        assert_eq!(saved.path.parent().and_then(Path::parent), Some(dir.as_path()));
     }
 
     /// LIVE, by hand: one reference picture (somebody's uploaded photo sphere), at zoom 3. Set `PNRD_REF` to its list line,

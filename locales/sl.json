@@ -63,7 +63,6 @@
   "stPanoRowQueued": "V čakalni vrsti",
   "stPanoRowLooking": "Analiziram…",
   "msgPanoCopyright": "Slike pripadajo njihovim lastnikom in storitvi, ki jih gosti. Pred uporabo preverite njihove pogoje.",
-  "errPanoFolder": "Najprej izberite mapo.",
   "errPanoPattern": "To ime datoteke daje isto ime več slikam: vanj vstavite %p% ali %i%.",
   "errPanoNotAnId": "Ni ID panorame in ne vsebuje povezave do nje.",
   "errPanoShortLink": "Ta kratka povezava ne vodi do panorame. Prilepite povezavo do točke Street View ali njen ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Razveljavi",
   "tipPanoAreaClear": "Počisti",
   "btnPanoMapNew": "Nove",
-  "btnPanoMapAll": "Vse"
+  "btnPanoMapAll": "Vse",
+  "tabStgDestinations": "Destinacije",
+  "lblDstName": "Ime",
+  "lblDstPreview": "Primer",
+  "btnMngNew": "Novo",
+  "btnMngDuplicate": "Podvoji",
+  "btnMngDelete": "Izbriši",
+  "msgMngReorderHint": "Povlecite vnos, da spremenite vrstni red. Enak vrstni red se uporablja v seznamih okna.",
+  "tipMainEditDestinations": "Uredi destinacije",
+  "lblMainDestPick": "Izberi destinacijo…",
+  "tipMainFolder": "Mapa, kamor gredo prenosi",
+  "lblDstCityFolder": "Podmapa za vsako mesto",
+  "msgDstCityFolderHint": "Vsaka panorama gre v mapo, imenovano po njenem mestu. Za iskanje imena se njena pozicija pošlje Photon (podatki OpenStreetMap). Kjer ni mesta, datoteka gre v samo ciljno mapo.",
+  "errPanoCity": "Imena mesta ni bilo mogoče poiskati."
 }

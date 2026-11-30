@@ -5,15 +5,19 @@ use crate::catalog::{UisFldLabelled, UisNum};
 use crate::i18n;
 use crate::library_view::{LibraryState, LibraryView};
 use crate::list_view::{ListState, ListView};
+use crate::settings::{self, Places};
 use crate::viewer::Pano;
 use base64::Engine;
 use dioxus::prelude::*;
 use dioxus_free_icons::{
     Icon,
-    icons::ld_icons::{LdGlobe, LdList, LdMap, LdSearch},
+    icons::ld_icons::{LdFolder, LdGlobe, LdList, LdMap, LdSearch},
 };
 use engine::error::{ErrKind, PanoError};
 use engine::job::{Format, Options};
+
+/// The drop-down entry that picks a folder for this run: no destination has this id.
+const PICK_ID: &str = "pick";
 
 /// The sentence for a failed panorama, in the user's language, with the raw reason after it when there is one.
 pub(crate) fn error_text(lang: &str, e: &PanoError) -> String {
@@ -29,6 +33,7 @@ pub(crate) fn error_text(lang: &str, e: &PanoError) -> String {
         ErrKind::Network => t("errPanoNetwork"),
         ErrKind::Tiles => t("errPanoTiles"),
         ErrKind::Encode => t("errPanoEncode"),
+        ErrKind::City => t("errPanoCity"),
         ErrKind::Save => t("errPanoSave"),
         ErrKind::Exists => t("errPanoExists"),
         ErrKind::PatternNotUnique => t("errPanoPattern"),
@@ -117,8 +122,13 @@ pub fn ViewButtons(lang: String, mut tab: Signal<Tab>, pano: Pano) -> Element {
 }
 
 #[component]
-pub fn View(lang: String, options: Signal<Options>, mut tab: Signal<Tab>, library: LibraryState, pano: Pano, list: ListState, area: AreaState) -> Element {
+pub fn View(lang: String, options: Signal<Options>, mut places: Signal<Places>, mut tab: Signal<Tab>, library: LibraryState, pano: Pano, list: ListState, area: AreaState, on_manage: EventHandler<()>) -> Element {
     let t = |key: &str| i18n::t(&lang, key);
+    let mut pick_nonce = use_signal(|| 0u32);
+    let p = places();
+    let destination_id = p.current().id;
+    let folder_tip = t("tipMainFolder");
+    let edit_destinations = t("tipMainEditDestinations");
     let o = options();
     // The settings do not change under a running download.
     let busy = list.busy();
@@ -133,51 +143,57 @@ pub fn View(lang: String, options: Signal<Options>, mut tab: Signal<Tab>, librar
                     AreaView { lang: lang.clone(), state: area, list, pano, on_added: move |_| tab.set(Tab::List) }
                 }
                 if tab() == Tab::Map {
-                    LibraryView { lang: lang.clone(), options, state: library, pano, batch: list.saved() }
+                    LibraryView { lang: lang.clone(), options, places, state: library, pano, batch: list.saved() }
                 }
                 if tab() == Tab::List {
-                    ListView { lang: lang.clone(), list, options, pano }
+                    ListView { lang: lang.clone(), list, options, places, pano }
                 }
             }
             // The download settings belong to the download, which is on the list: the other views show none of them.
             if tab() == Tab::List {
             div { class: "uis-pnl pn-options",
                 h3 { class: "pn-options-title", "{t(\"ttlPanoOptions\")}" }
-                UisFldLabelled { label: t("lblPanoFolder"),
-                    div { class: "pn-pick",
-                        input {
-                            class: "uis-txt",
-                            value: "{o.dir}",
-                            disabled: busy,
-                            oninput: move |e| options.write().dir = e.value(),
-                        }
-                        button {
-                            class: "uis-btn",
-                            disabled: busy,
-                            onclick: move |_| {
+                UisFldLabelled { compact: true, label: t("lblPanoFolder"), title: folder_tip.clone(),
+                    select {
+                        class: "uis-ddn-std",
+                        title: "{folder_tip}",
+                        "aria-label": "{folder_tip}",
+                        // A new key rebuilds the box after the folder picker closes: cancelled, it must not go on
+                        // showing the pick entry as if it were the choice.
+                        key: "{pick_nonce}",
+                        value: "{destination_id}",
+                        disabled: busy,
+                        onchange: move |e| {
+                            let chosen = e.value();
+                            if chosen == PICK_ID {
+                                // Owned by the app's window: opened from the drop-down's own pop-up, a dialog without an owner came up behind it.
                                 let window = dioxus::desktop::window();
-                                let start = options.peek().dir.clone();
+                                let start = settings::folder_of(&places.peek().current());
                                 spawn(async move {
                                     let mut dialog = rfd::AsyncFileDialog::new().set_parent(&window.window);
-                                    if std::path::Path::new(&start).is_dir() {
-                                        dialog = dialog.set_directory(&start);
+                                    if start.is_dir() {
+                                        dialog = dialog.set_directory(start);
                                     }
                                     if let Some(dir) = dialog.pick_folder().await {
-                                        options.write().dir = dir.path().display().to_string();
+                                        places.write().pick_folder_once(dir.path());
                                     }
+                                    pick_nonce += 1;
                                 });
-                            },
-                            "{t(\"btnPanoBrowse\")}"
+                            } else {
+                                places.write().destination_id = chosen;
+                            }
+                        },
+                        for d in p.destinations.iter().chain(p.picked.iter()) {
+                            option { key: "{d.id}", value: "{d.id}", selected: d.id == destination_id, "{d.name}" }
                         }
+                        option { value: PICK_ID, "{t(\"lblMainDestPick\")}" }
                     }
-                }
-                UisFldLabelled { label: t("lblPanoName"), title: t("tipPanoName"),
-                    input {
-                        class: "uis-txt",
-                        title: "{t(\"tipPanoName\")}",
-                        value: "{o.pattern}",
-                        disabled: busy,
-                        oninput: move |e| options.write().pattern = e.value(),
+                    button {
+                        class: "uis-btn ico",
+                        title: "{edit_destinations}",
+                        "aria-label": "{edit_destinations}",
+                        onclick: move |_| on_manage.call(()),
+                        Icon { width: 14, height: 14, icon: LdFolder }
                     }
                 }
                 UisFldLabelled { label: t("lblPanoSize"),

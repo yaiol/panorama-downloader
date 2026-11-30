@@ -26,6 +26,8 @@
 
     let points = [];
     let selected = -1;
+    // The zoom a point is looked at from near.
+    const NEAR = 17;
     const data = () => ({
       type: 'FeatureCollection',
       features: points.map((p, i) => ({ type: 'Feature', properties: { i, on: i === selected ? 1 : 0 }, geometry: { type: 'Point', coordinates: [p[1], p[0]] } })),
@@ -44,7 +46,7 @@
       if (!points.length) return;
       const b = new maplibregl.LngLatBounds();
       points.forEach(p => b.extend([p[1], p[0]]));
-      map.fitBounds(b, { padding: 60, maxZoom: 17, duration: 400 });
+      map.fitBounds(b, { padding: 60, maxZoom: NEAR, duration: 400 });
     };
     window.__pnLib = {
       set: list => { points = list; selected = -1; draw(); center(); },
@@ -66,11 +68,26 @@
           'circle-stroke-width': 2,
         },
       });
+      // The point the last single click was on. A double click goes by it: its first click has already begun to move that
+      // point to the middle, away from the pointer.
+      let clicked = -1;
       map.on('click', e => {
+        if (e.originalEvent.detail > 1) return; // the second click of a double click
         const hit = map.queryRenderedFeatures(e.point, { layers: ['pts'] })[0];
         const i = hit ? hit.properties.i : -1;
+        clicked = i;
         selected = i; draw();
         dioxus.send({ select: i });
+      });
+      // A double click on a point goes straight to it, from near (never further than the map already is). On the empty
+      // map it stays the map's own one-step zoom.
+      map.on('dblclick', e => {
+        if (clicked < 0 || !points[clicked]) return;
+        e.preventDefault(); // not the map's own zoom as well
+        const p = points[clicked];
+        // After this event, never inside it: a prevented event makes the library stop every move, the one just begun
+        // included.
+        setTimeout(() => map.easeTo({ center: [p[1], p[0]], zoom: Math.max(map.getZoom(), NEAR), duration: 500 }), 0);
       });
       map.on('mouseenter', 'pts', () => { map.getCanvas().style.cursor = 'pointer'; });
       map.on('mouseleave', 'pts', () => { map.getCanvas().style.cursor = ''; });

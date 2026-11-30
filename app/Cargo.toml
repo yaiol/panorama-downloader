@@ -1,6 +1,6 @@
 [package]
 name = "panorama-downloader"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 description = "Download 360° street-level panoramas by link or ID, stitched at full resolution with their location and 360° tags."
 

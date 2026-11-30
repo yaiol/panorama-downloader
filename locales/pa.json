@@ -63,7 +63,6 @@
   "stPanoRowQueued": "ਕਤਾਰਬੱਧ",
   "stPanoRowLooking": "ਵਿਸ਼ਲੇਸ਼ਣ ਕਰ ਰਿਹਾ ਹੈ…",
   "msgPanoCopyright": "ਤਸਵੀਰਾਂ ਉਹਨਾਂ ਦੇ ਮਾਲਕਾਂ ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਹੋਸਟ ਕਰਨ ਵਾਲੀ ਸੇਵਾ ਦੀਆਂ ਹਨ। ਉਹਨਾਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਉਹਨਾਂ ਦੀਆਂ ਸ਼ਰਤਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।",
-  "errPanoFolder": "ਪਹਿਲਾਂ ਇੱਕ ਫੋਲਡਰ ਚੁਣੋ।",
   "errPanoPattern": "ਇਹ ਫਾਈਲ ਨਾਮ ਕਈ ਤਸਵੀਰਾਂ ਨੂੰ ਇੱਕੋ ਨਾਮ ਦਿੰਦਾ ਹੈ: ਇਸ ਵਿੱਚ %p% ਜਾਂ %i% ਪਾਓ।",
   "errPanoNotAnId": "ਪੈਨੋਰਮਾ ID ਨਹੀਂ ਹੈ, ਅਤੇ ਇਸ ਵਿੱਚ ਕੋਈ ਲਿੰਕ ਨਹੀਂ ਹੈ।",
   "errPanoShortLink": "ਇਹ ਛੋਟਾ ਲਿੰਕ ਕਿਸੇ ਪੈਨੋਰਾਮਾ ਵੱਲ ਨਹੀਂ ਲੈ ਜਾਂਦਾ। ਕਿਸੇ ਸਟ੍ਰੀਟ ਵਿਊ ਸਪਾਟ ਦਾ ਲਿੰਕ, ਜਾਂ ਇਸਦੀ ID ਪੇਸਟ ਕਰੋ।",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "ਅਨਡੂ",
   "tipPanoAreaClear": "ਸਾਫ਼ ਕਰੋ",
   "btnPanoMapNew": "ਨਵੀਆਂ",
-  "btnPanoMapAll": "ਸਾਰੀਆਂ"
+  "btnPanoMapAll": "ਸਾਰੀਆਂ",
+  "tabStgDestinations": "ਮੰਜ਼ਿਲਾਂ",
+  "lblDstName": "ਨਾਮ",
+  "lblDstPreview": "ਉਦਾਹਰਨ",
+  "btnMngNew": "ਨਵਾਂ",
+  "btnMngDuplicate": "ਡੁਪਲੀਕੇਟ",
+  "btnMngDelete": "ਮਿਟਾਓ",
+  "msgMngReorderHint": "ਕ੍ਰਮ ਬਦਲਣ ਲਈ ਇੱਕ ਐਂਟਰੀ ਨੂੰ ਖਿੱਚੋ। ਵਿੰਡੋ ਦੀਆਂ ਸੂਚੀਆਂ ਵਿੱਚ ਵੀ ਇਹੀ ਕ੍ਰਮ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।",
+  "tipMainEditDestinations": "ਮੰਜ਼ਿਲਾਂ ਸੰਪਾਦਿਤ ਕਰੋ",
+  "lblMainDestPick": "ਮੰਜ਼ਿਲ ਚੁਣੋ…",
+  "tipMainFolder": "ਉਹ ਫੋਲਡਰ ਜਿੱਥੇ ਡਾਊਨਲੋਡ ਜਾਂਦੇ ਹਨ",
+  "lblDstCityFolder": "ਹਰੇਕ ਸ਼ਹਿਰ ਲਈ ਇੱਕ ਉਪ-ਫੋਲਡਰ",
+  "msgDstCityFolderHint": "ਹਰੇਕ ਪੈਨੋਰਾਮਾ ਉਸਦੇ ਸ਼ਹਿਰ ਦੇ ਨਾਮ ਵਾਲੇ ਫੋਲਡਰ ਵਿੱਚ ਜਾਂਦਾ ਹੈ। ਨਾਮ ਲੱਭਣ ਲਈ, ਇਸਦੀ ਸਥਿਤੀ ਫੋਟੋਨ (OpenStreetMap ਡੇਟਾ) ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ। ਜਿੱਥੇ ਕੋਈ ਸ਼ਹਿਰ ਨਹੀਂ ਹੈ, ਫਾਈਲ ਮੰਜ਼ਿਲ ਫੋਲਡਰ ਵਿੱਚ ਹੀ ਜਾਂਦੀ ਹੈ।",
+  "errPanoCity": "ਸ਼ਹਿਰ ਦਾ ਨਾਮ ਲੱਭਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
 }

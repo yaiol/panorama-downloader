@@ -63,7 +63,6 @@
   "stPanoRowQueued": "در صف",
   "stPanoRowLooking": "در حال تحلیل…",
   "msgPanoCopyright": "تصاویر متعلق به صاحبان آنها و سرویسی است که آنها را میزبانی می‌کند. قبل از استفاده، شرایط آنها را بررسی کنید.",
-  "errPanoFolder": "ابتدا یک پوشه انتخاب کنید.",
   "errPanoPattern": "این نام فایل به چندین عکس نام یکسانی می‌دهد: %p% یا %i% را در آن قرار دهید.",
   "errPanoNotAnId": "شناسه پانوراما نیست و هیچ لینکی به آن ندارد.",
   "errPanoShortLink": "این پیوند کوتاه به یک پانوراما منتهی نمی‌شود. پیوند یک نقطه نمای خیابان یا شناسه آن را بچسبانید.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "واگردانی",
   "tipPanoAreaClear": "پاک کردن",
   "btnPanoMapNew": "جدید",
-  "btnPanoMapAll": "همه"
+  "btnPanoMapAll": "همه",
+  "tabStgDestinations": "مقاصد",
+  "lblDstName": "نام",
+  "lblDstPreview": "مثال",
+  "btnMngNew": "جدید",
+  "btnMngDuplicate": "تکثیر",
+  "btnMngDelete": "حذف",
+  "msgMngReorderHint": "یک ورودی را بکشید تا ترتیب آن تغییر کند. همین ترتیب در لیست‌های پنجره استفاده می‌شود.",
+  "tipMainEditDestinations": "ویرایش مقصدها",
+  "lblMainDestPick": "مقصد را انتخاب کنید…",
+  "tipMainFolder": "پوشه‌ای که دانلودها به آنجا می‌روند",
+  "lblDstCityFolder": "یک زیرپوشه برای هر شهر",
+  "msgDstCityFolderHint": "هر پانوراما در پوشه‌ای به نام شهر خود قرار می‌گیرد. برای یافتن نام، موقعیت آن به Photon (داده‌های OpenStreetMap) ارسال می‌شود. در صورتی که شهری وجود نداشته باشد، فایل مستقیماً در پوشه مقصد قرار می‌گیرد.",
+  "errPanoCity": "نام شهر قابل جستجو نبود."
 }

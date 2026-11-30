@@ -5,6 +5,7 @@ use crate::i18n;
 use crate::map::ensure_library;
 use crate::view::{jpeg_address, show_in_folder};
 use crate::viewer::{Pano, ViewSource};
+use crate::settings::{self, Places};
 use dioxus::prelude::*;
 use dioxus_free_icons::{
     Icon,
@@ -37,21 +38,21 @@ impl LibraryState {
         LibraryState { source: use_signal(|| Source::Folder), chosen: use_signal(|| None) }
     }
 
-    fn folder(self, options: Signal<Options>) -> String {
-        (self.chosen)().unwrap_or_else(|| options.read().dir.clone())
+    fn folder(self, places: Signal<Places>) -> String {
+        (self.chosen)().unwrap_or_else(|| settings::folder_of(&places.read().current()).display().to_string())
     }
 }
 
 /// The header's button that picks the folder the Map view shows.
 #[component]
-pub fn SelectFolderButton(lang: String, options: Signal<Options>, state: LibraryState) -> Element {
+pub fn SelectFolderButton(lang: String, places: Signal<Places>, state: LibraryState) -> Element {
     let LibraryState { mut source, mut chosen } = state;
     rsx! {
         button {
             class: "uis-btn",
             onclick: move |_| {
                 let window = dioxus::desktop::window();
-                let start = chosen.peek().clone().unwrap_or_else(|| options.peek().dir.clone());
+                let start = chosen.peek().clone().unwrap_or_else(|| settings::folder_of(&places.peek().current()).display().to_string());
                 spawn(async move {
                     let mut dialog = rfd::AsyncFileDialog::new().set_parent(&window.window);
                     if std::path::Path::new(&start).is_dir() {
@@ -101,7 +102,7 @@ pub fn CubeButton(lang: String, path: PathBuf, quality: u8, note: Signal<String>
 
 /// The Map tab. `batch` is every picture the downloads of this session saved.
 #[component]
-pub fn LibraryView(lang: String, options: Signal<Options>, state: LibraryState, pano: Pano, batch: Vec<PathBuf>) -> Element {
+pub fn LibraryView(lang: String, options: Signal<Options>, places: Signal<Places>, state: LibraryState, pano: Pano, batch: Vec<PathBuf>) -> Element {
     let t = |key: &str| i18n::t(&lang, key);
     let mut source = state.source;
     let mut ready = use_signal(|| false);
@@ -111,7 +112,7 @@ pub fn LibraryView(lang: String, options: Signal<Options>, state: LibraryState, 
 
     // The pictures, read off the UI thread; again whenever the source, the folder or the batch changes.
     let scanned = use_resource(use_reactive!(|(batch,)| async move {
-        let (which, dir) = (source(), state.folder(options));
+        let (which, dir) = (source(), state.folder(places));
         tokio::task::spawn_blocking(move || match which {
             Source::Batch => engine::library::read_all(&batch),
             Source::Folder => engine::library::scan(std::path::Path::new(&dir), &AtomicBool::new(false)),

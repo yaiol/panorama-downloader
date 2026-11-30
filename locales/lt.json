@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Eilėje",
   "stPanoRowLooking": "Analizuojama…",
   "msgPanoCopyright": "Paveikslėliai priklauso jų savininkams ir juos talpinančiai paslaugai. Prieš naudodami patikrinkite jų sąlygas.",
-  "errPanoFolder": "Pirmiausia pasirinkite aplanką.",
   "errPanoPattern": "Šis failo pavadinimas suteikia tą patį pavadinimą kelioms nuotraukoms: įdėkite %p% arba %i%.",
   "errPanoNotAnId": "Nėra panoramos ID ir nėra nuorodos į jį.",
   "errPanoShortLink": "Ši trumpoji nuoroda neveda į panoramą. Įklijuokite „Street View“ vietos nuorodą arba jos ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Anuliuoti",
   "tipPanoAreaClear": "Išvalyti",
   "btnPanoMapNew": "Naujos",
-  "btnPanoMapAll": "Visos"
+  "btnPanoMapAll": "Visos",
+  "tabStgDestinations": "Paskirties vietos",
+  "lblDstName": "Pavadinimas",
+  "lblDstPreview": "Pavyzdys",
+  "btnMngNew": "Naujas",
+  "btnMngDuplicate": "Dubliuoti",
+  "btnMngDelete": "Ištrinti",
+  "msgMngReorderHint": "Vilkite įrašą, kad pakeistumėte tvarką. Ta pati tvarka naudojama lango sąrašuose.",
+  "tipMainEditDestinations": "Redaguoti paskirties vietas",
+  "lblMainDestPick": "Pasirinkite paskirties vietą…",
+  "tipMainFolder": "Aplankas, į kurį patenka atsisiuntimai",
+  "lblDstCityFolder": "Poaplankis kiekvienam miestui",
+  "msgDstCityFolderHint": "Kiekviena panorama patenka į aplanką, pavadintą pagal jos miestą. Norint rasti pavadinimą, jos pozicija siunčiama į Photon (OpenStreetMap duomenys). Jei miesto nėra, failas patenka į patį paskirties aplanką.",
+  "errPanoCity": "Nepavyko rasti miesto pavadinimo."
 }

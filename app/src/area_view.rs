@@ -2,9 +2,11 @@
 
 use crate::google;
 use crate::i18n;
+use crate::icons::{FileIcon, GOOGLE_SIGN_IN, GOOGLE_SIGN_OUT};
 use crate::catalog::UisNum;
 use crate::list_view::ListState;
 use crate::map::{AreaMap, Streets};
+use crate::settings::SearchDensity;
 use crate::viewer::{Pano, ViewSource};
 use crate::view::error_text;
 use dioxus::prelude::*;
@@ -12,6 +14,7 @@ use dioxus_free_icons::{
     Icon,
     icons::ld_icons::{LdGlobe, LdListPlus,LdMap, LdMapPin, LdPersonStanding, LdSearch, LdSquare, LdX},
 };
+use engine::account;
 use engine::area::{Area, AreaError, Density, Point};
 use engine::net::Net;
 use engine::search::{self, Found, SearchOptions, SearchProgress, SearchSnapshot};
@@ -21,6 +24,9 @@ use std::time::Duration;
 
 /// Seconds to wait before each request: the search is one request per place, so it is the gentlest it can reasonably be.
 const SEARCH_DELAY: (f32, f32) = (0.4, 0.8);
+
+/// How long each of the two requests for the account's picture may take.
+const PICTURE_TIMEOUT: Duration = Duration::from_secs(15);
 
 /// Everything the tab holds. It lives in the app, not in the tab: switching tabs loses nothing, a search goes on, and
 /// the header's button reaches it.
@@ -51,6 +57,10 @@ pub struct AreaState {
     hidden: Signal<Vec<String>>,
     /// The downloadable rows whose box the user unticked: "Add N" leaves them out.
     skipped: Signal<Vec<String>>,
+    /// Whether a Google account is signed in.
+    signed: Signal<bool>,
+    /// The signed-in account's picture (a `data:` address), once it has been had.
+    picture: Signal<Option<String>>,
 }
 
 // The tab is redrawn whenever its parent is: a prop that never says "same" is the simple, correct choice here.
@@ -61,16 +71,16 @@ impl PartialEq for AreaState {
 }
 
 impl AreaState {
-    /// Call once, while the view is rendered.
-    pub fn new() -> Self {
+    /// Call once, while the view is rendered. `chosen` is the density as it was last left.
+    pub fn new(chosen: SearchDensity) -> Self {
         let state = Self {
             corners: use_signal(Vec::new),
             path: use_signal(|| false),
             streets: use_signal(|| None),
             width: use_signal(|| 40.0),
-            density: use_signal(|| Density::Medium),
-            custom: use_signal(|| false),
-            distance: use_signal(|| 20.0),
+            density: use_signal(move || chosen.density),
+            custom: use_signal(move || chosen.custom),
+            distance: use_signal(move || chosen.distance_m),
             outside: use_signal(|| false),
             show_google: use_signal(|| true),
             show_user: use_signal(|| true),
@@ -81,7 +91,37 @@ impl AreaState {
             pending: use_signal(|| None),
             hidden: use_signal(Vec::new),
             skipped: use_signal(Vec::new),
+            signed: use_signal(google::signed_in),
+            picture: use_signal(|| None),
         };
+        // The sign-in happens in another window, so the answer is read again every couple of seconds. The account's
+        // picture is asked for once per sign-in (and once per launch): without one, the button keeps the Google mark.
+        let (mut signed, mut picture) = (state.signed, state.picture);
+        use_future(move || async move {
+            let mut asked = false;
+            loop {
+                tokio::time::sleep(Duration::from_secs(2)).await;
+                let now = google::signed_in();
+                if now != *signed.peek() {
+                    signed.set(now);
+                }
+                if !now {
+                    asked = false;
+                    if picture.peek().is_some() {
+                        picture.set(None);
+                    }
+                } else if !asked {
+                    asked = true;
+                    let Some(cookie) = google::account_cookie_header() else { continue };
+                    let found = tokio::task::spawn_blocking(move || account::picture(&Net::new(PICTURE_TIMEOUT), &cookie));
+                    let found = found.await.ok().flatten();
+                    // Signed out while it was asked: it is not wanted any more.
+                    if *signed.peek() {
+                        picture.set(found);
+                    }
+                }
+            }
+        });
         // The window reads the search on a timer; the search never calls it back. It is started from here too, so that it
         // belongs to the app: a task of the view, or of its header button, would be dropped with it on a view change.
         let progress = use_hook(|| Arc::new(SearchProgress::default()));
@@ -113,6 +153,11 @@ impl AreaState {
             }
         });
         state
+    }
+
+    /// The density as it is chosen now, to be kept for the next launch.
+    pub fn chosen_density(&self) -> SearchDensity {
+        SearchDensity { density: (self.density)(), custom: (self.custom)(), distance_m: (self.distance)() }
     }
 
     /// Search the drawn area. Nothing happens while a search runs.
@@ -160,6 +205,43 @@ pub fn SearchButton(lang: String, state: AreaState) -> Element {
             button { class: "uis-btn primary", disabled: !ready, onclick: move |_| state.clone().start(&lang),
                 Icon { width: 14, height: 14, icon: LdSearch }
                 "{search}"
+            }
+        }
+    }
+}
+
+/// The header's Google account button, there on every view: it signs in, or signs out once signed in, and then shows
+/// the account's picture. Nothing where the platform has no sign-in window.
+#[component]
+pub fn AccountButton(lang: String, state: AreaState) -> Element {
+    if !google::AVAILABLE {
+        return rsx! {};
+    }
+    let t = |key: &str| i18n::t(&lang, key);
+    let mut signed = state.signed;
+    let (status, action) = if signed() { (t("stPanoSignedIn"), t("btnPanoSignOut")) } else { (t("stPanoSignedOut"), t("btnPanoSignIn")) };
+    let tip = format!("{}: {status}\n{action}", t("lblPanoGoogle"));
+    let title = t("ttlPanoSignIn");
+    rsx! {
+        button {
+            class: "uis-btn ico",
+            title: "{tip}",
+            "aria-label": "{tip}",
+            onclick: move |_| {
+                if *signed.peek() {
+                    // ⚠ in a task, not here: the web engine does not answer a cookie question asked from inside its own callback
+                    spawn(async move {
+                        google::sign_out();
+                        signed.set(false);
+                    });
+                } else {
+                    google::open_window(&title);
+                }
+            },
+            if let Some(address) = (state.picture)().filter(|_| signed()) {
+                img { class: "pn-account", src: "{address}", alt: "" }
+            } else {
+                FileIcon { svg: if signed() { GOOGLE_SIGN_OUT } else { GOOGLE_SIGN_IN } }
             }
         }
     }
@@ -281,24 +363,12 @@ fn FoundRow(lang: String, f: Found, preview: Signal<Option<Found>>, pano: Pano, 
 
 #[component]
 pub fn AreaView(lang: String, state: AreaState, list: ListState, pano: Pano, on_added: EventHandler<()>) -> Element {
-    let AreaState { corners, path, streets, mut width, mut density, mut custom, mut distance, mut outside, mut show_google, mut show_user, snap, running, message, hidden, mut skipped, .. } = state;
+    let AreaState { corners, path, streets, mut width, mut density, mut custom, mut distance, mut outside, mut show_google, mut show_user, snap, running, message, hidden, mut skipped, signed, .. } = state;
     let t = |key: &str| i18n::t(&lang, key);
     let busy = running();
     let s = snap();
     // The row whose preview is open.
     let preview = use_signal(|| None::<Found>);
-    // Whether a Google account is signed in. The sign-in happens in another window, so the answer is read again every
-    // couple of seconds.
-    let mut signed = use_signal(google::signed_in);
-    use_future(move || async move {
-        loop {
-            tokio::time::sleep(Duration::from_secs(2)).await;
-            let now = google::signed_in();
-            if now != *signed.peek() {
-                signed.set(now);
-            }
-        }
-    });
     let rows: Vec<Found> = s.found.iter().filter(|f| !hidden.read().contains(&f.pano_id) && (if f.by_google() { show_google() } else { show_user() })).cloned().collect();
 
     // What the drawn area comes to, or why it is not an area yet.
@@ -390,33 +460,8 @@ pub fn AreaView(lang: String, state: AreaState, list: ListState, pano: Pano, on_
                     span { "{t(\"lblPanoAreaOutside\")}" }
                 }
             }
-            if google::AVAILABLE {
-                div { class: "pn-area-row",
-                    span { "{t(\"lblPanoGoogle\")}" }
-                    span { class: "pn-area-estimate", if signed() { "{t(\"stPanoSignedIn\")}" } else { "{t(\"stPanoSignedOut\")}" } }
-                    if signed() {
-                        button {
-                            class: "uis-btn",
-                            onclick: move |_| {
-                                google::sign_out();
-                                signed.set(false);
-                            },
-                            "{t(\"btnPanoSignOut\")}"
-                        }
-                    } else {
-                        button {
-                            class: "uis-btn",
-                            onclick: {
-                                let title = t("ttlPanoSignIn");
-                                move |_| google::open_window(&title)
-                            },
-                            "{t(\"btnPanoSignIn\")}"
-                        }
-                    }
-                }
-                if !signed() {
-                    div { class: "pn-note", "{t(\"msgPanoSignInNote\")}" }
-                }
+            if google::AVAILABLE && !signed() {
+                div { class: "pn-note", "{t(\"msgPanoSignInNote\")}" }
             }
             if path() {
                 div { class: "pn-area-row",

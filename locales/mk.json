@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Во ред",
   "stPanoRowLooking": "Анализирање…",
   "msgPanoCopyright": "Сликите припаѓаат на нивните сопственици и на услугата што ги хостира. Проверете ги нивните услови пред да ги користите.",
-  "errPanoFolder": "Прво изберете папка.",
   "errPanoPattern": "Ова име на датотека дава исто име на неколку слики: ставете %p% или %i% во него.",
   "errPanoNotAnId": "Не е ID на панорама и не содржи врска до таква.",
   "errPanoShortLink": "Оваа кратка врска не води до панорама. Залепете ја врската на локација од Street View или нејзиниот ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Врати",
   "tipPanoAreaClear": "Исчисти",
   "btnPanoMapNew": "Нови",
-  "btnPanoMapAll": "Сите"
+  "btnPanoMapAll": "Сите",
+  "tabStgDestinations": "Дестинации",
+  "lblDstName": "Име",
+  "lblDstPreview": "Пример",
+  "btnMngNew": "Ново",
+  "btnMngDuplicate": "Дуплирај",
+  "btnMngDelete": "Избриши",
+  "msgMngReorderHint": "Повлечете ставка за да го промените редоследот. Истиот редослед се користи во списоците на прозорецот.",
+  "tipMainEditDestinations": "Уреди дестинации",
+  "lblMainDestPick": "Изберете дестинација…",
+  "tipMainFolder": "Папката каде што одат преземањата",
+  "lblDstCityFolder": "Подпапка по град",
+  "msgDstCityFolderHint": "Секоја панорама оди во папка именувана по нејзиниот град. За да се најде името, нејзината позиција се испраќа до Photon (OpenStreetMap податоци). Каде што нема град, датотеката оди во самата дестинациска папка.",
+  "errPanoCity": "Името на градот не можеше да се пронајде."
 }

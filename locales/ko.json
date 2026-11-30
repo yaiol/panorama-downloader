@@ -63,7 +63,6 @@
   "stPanoRowQueued": "대기열에 추가됨",
   "stPanoRowLooking": "분석 중…",
   "msgPanoCopyright": "사진은 소유자 및 호스팅 서비스에 속합니다. 사용하기 전에 약관을 확인하십시오.",
-  "errPanoFolder": "먼저 폴더를 선택하세요.",
   "errPanoPattern": "이 파일 이름은 여러 사진에 동일한 이름을 부여합니다: %p% 또는 %i%를 포함하세요.",
   "errPanoNotAnId": "파노라마 ID가 아니며, 관련 링크도 없습니다.",
   "errPanoShortLink": "이 짧은 링크는 파노라마로 연결되지 않습니다. 스트리트 뷰 지점의 링크 또는 ID를 붙여넣으세요.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "실행 취소",
   "tipPanoAreaClear": "지우기",
   "btnPanoMapNew": "신규",
-  "btnPanoMapAll": "전체"
+  "btnPanoMapAll": "전체",
+  "tabStgDestinations": "대상",
+  "lblDstName": "이름",
+  "lblDstPreview": "예시",
+  "btnMngNew": "새로 만들기",
+  "btnMngDuplicate": "복제",
+  "btnMngDelete": "삭제",
+  "msgMngReorderHint": "항목을 드래그하여 순서를 변경하세요. 동일한 순서가 창의 목록에 사용됩니다.",
+  "tipMainEditDestinations": "대상 편집",
+  "lblMainDestPick": "목적지 선택…",
+  "tipMainFolder": "다운로드가 저장될 폴더",
+  "lblDstCityFolder": "도시별 하위 폴더",
+  "msgDstCityFolderHint": "각 파노라마는 해당 도시 이름의 폴더에 저장됩니다. 이름을 찾기 위해 해당 위치가 Photon(OpenStreetMap 데이터)으로 전송됩니다. 도시가 없는 경우 파일은 대상 폴더 자체에 저장됩니다.",
+  "errPanoCity": "도시 이름을 찾을 수 없습니다."
 }

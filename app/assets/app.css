@@ -70,9 +70,10 @@ body {
 .pn-row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pn-row-sub { color: var(--uis-text-dim); font-size: 12px; overflow-wrap: anywhere; }
 .pn-note { color: var(--uis-text-mute); font-size: 12px; margin: 8px 0 0; }
+/* The signed-in account's picture, in the header's button in place of the Google mark. */
+.pn-account { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 .pn-options { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
 .pn-options-title { margin: 0 0 2px; font-size: 14px; }
-.pn-pick { display: flex; gap: 8px; }
 
 /* The 360° viewer: a view of the app, filling the whole content area under the header (the settings page opens above it). */
 /* It is dark in both themes: the colour roles its buttons and its empty state read are set here, for the dark. */

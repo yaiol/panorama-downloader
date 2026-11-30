@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Queued",
   "stPanoRowLooking": "Analyzing…",
   "msgPanoCopyright": "The pictures belong to their owners and to the service that hosts them. Check their terms before you use them.",
-  "errPanoFolder": "Choose a folder first.",
   "errPanoPattern": "This file name gives the same name to several pictures: put %p% or %i% in it.",
   "errPanoNotAnId": "Not a panorama ID, and no link with one in it.",
   "errPanoShortLink": "This short link does not lead to a panorama. Paste the link of a Street View spot, or its ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Undo",
   "tipPanoAreaClear": "Clear",
   "btnPanoMapNew": "New",
-  "btnPanoMapAll": "All"
+  "btnPanoMapAll": "All",
+  "tabStgDestinations": "Destinations",
+  "lblDstName": "Name",
+  "lblDstPreview": "Example",
+  "btnMngNew": "New",
+  "btnMngDuplicate": "Duplicate",
+  "btnMngDelete": "Delete",
+  "msgMngReorderHint": "Drag an entry to change the order. The same order is used in the lists of the window.",
+  "tipMainEditDestinations": "Edit destinations",
+  "lblMainDestPick": "Pick Destination…",
+  "tipMainFolder": "The folder the downloads go to",
+  "lblDstCityFolder": "A sub-folder per city",
+  "msgDstCityFolderHint": "Each panorama goes into a folder named after its city. To find the name, its position is sent to Photon (OpenStreetMap data). Where there is no city, the file goes into the destination folder itself.",
+  "errPanoCity": "The city name could not be looked up."
 }

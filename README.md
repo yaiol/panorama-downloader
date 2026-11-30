@@ -72,6 +72,8 @@ There are two ways to fill the download list. Draw an area or a road on the map 
 
 Not every panorama can be had: some older ones are no longer served in a form the app reads, and a picture uploaded by a person can only be added from the search results. The service may also limit searches made without a Google account.
 
+Signing in is optional. Once signed in, the account button shows your account's picture. Your Google session stays on your computer and is sent to Google only, with the area search and to fetch that picture.
+
 ---
 
 ## Features

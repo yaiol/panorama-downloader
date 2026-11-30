@@ -63,7 +63,6 @@
   "stPanoRowQueued": "I kö",
   "stPanoRowLooking": "Analyserar…",
   "msgPanoCopyright": "Bilderna tillhör deras ägare och tjänsten som är värd för dem. Kontrollera deras villkor innan du använder dem.",
-  "errPanoFolder": "Välj en mapp först.",
   "errPanoPattern": "Detta filnamn ger samma namn till flera bilder: inkludera %p% eller %i%.",
   "errPanoNotAnId": "Inte ett panorama-ID, och ingen länk till ett.",
   "errPanoShortLink": "Denna kortlänk leder inte till en panoramabild. Klistra in länken till en Street View-plats eller dess ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Ångra",
   "tipPanoAreaClear": "Rensa",
   "btnPanoMapNew": "Nya",
-  "btnPanoMapAll": "Alla"
+  "btnPanoMapAll": "Alla",
+  "tabStgDestinations": "Destinationer",
+  "lblDstName": "Namn",
+  "lblDstPreview": "Exempel",
+  "btnMngNew": "Ny",
+  "btnMngDuplicate": "Duplicera",
+  "btnMngDelete": "Ta bort",
+  "msgMngReorderHint": "Dra ett objekt för att ändra ordningen. Samma ordning används i fönstrets listor.",
+  "tipMainEditDestinations": "Redigera destinationer",
+  "lblMainDestPick": "Välj destination…",
+  "tipMainFolder": "Mappen som nedladdningarna hamnar i",
+  "lblDstCityFolder": "En undermapp per stad",
+  "msgDstCityFolderHint": "Varje panorama placeras i en undermapp uppkallad efter dess stad. För att hitta namnet skickas dess position till Photon (OpenStreetMap-data). Om ingen stad hittas placeras filen i själva destinationsmappen.",
+  "errPanoCity": "Stadsnamnet kunde inte hittas."
 }

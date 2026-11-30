@@ -21,6 +21,9 @@ pub fn is_unique_per_pano(pattern: &str) -> bool {
     tokens(pattern).iter().any(|t| matches!(t.name.as_str(), "p" | "i"))
 }
 
+/// Every name a pattern knows, as written between the percent signs.
+pub const NAMES: [&str; 10] = ["i", "p", "lat", "lng", "elev", "northdeg", "zoom", "year", "month", "day"];
+
 struct Token {
     pad: usize,
     name: String,
@@ -31,9 +34,8 @@ fn parse_token(inner: &str) -> Option<Token> {
         Some(d) if d.is_ascii_digit() => (d.to_digit(10)? as usize, &inner[1..]),
         _ => (0, inner),
     };
-    let known = ["i", "p", "lat", "lng", "elev", "northdeg", "zoom", "year", "month", "day"];
     let padded_ok = matches!(name, "i" | "elev" | "northdeg" | "zoom");
-    (known.contains(&name) && (pad == 0 || padded_ok)).then(|| Token { pad, name: name.to_owned() })
+    (NAMES.contains(&name) && (pad == 0 || padded_ok)).then(|| Token { pad, name: name.to_owned() })
 }
 
 fn tokens(pattern: &str) -> Vec<Token> {

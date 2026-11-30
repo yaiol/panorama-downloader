@@ -63,7 +63,6 @@
   "stPanoRowQueued": "อยู่ในคิว",
   "stPanoRowLooking": "กำลังวิเคราะห์…",
   "msgPanoCopyright": "รูปภาพเป็นของเจ้าของและบริการที่โฮสต์รูปภาพนั้น โปรดตรวจสอบข้อกำหนดก่อนใช้งาน",
-  "errPanoFolder": "โปรดเลือกโฟลเดอร์ก่อน",
   "errPanoPattern": "ชื่อไฟล์นี้จะตั้งชื่อซ้ำกันให้กับรูปภาพหลายรูป: โปรดใส่ %p% หรือ %i% ลงไป",
   "errPanoNotAnId": "ไม่ใช่ ID พาโนรามา และไม่มีลิงก์ที่เกี่ยวข้อง",
   "errPanoShortLink": "ลิงก์ย่อนี้ไม่ได้นำไปสู่ภาพพาโนรามา วางลิงก์ของจุด Street View หรือ ID ของจุดนั้น",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "เลิกทำ",
   "tipPanoAreaClear": "ล้าง",
   "btnPanoMapNew": "ใหม่",
-  "btnPanoMapAll": "ทั้งหมด"
+  "btnPanoMapAll": "ทั้งหมด",
+  "tabStgDestinations": "ปลายทาง",
+  "lblDstName": "ชื่อ",
+  "lblDstPreview": "ตัวอย่าง",
+  "btnMngNew": "ใหม่",
+  "btnMngDuplicate": "ทำซ้ำ",
+  "btnMngDelete": "ลบ",
+  "msgMngReorderHint": "ลากรายการเพื่อเปลี่ยนลำดับ ลำดับเดียวกันนี้จะใช้ในรายการของหน้าต่าง",
+  "tipMainEditDestinations": "แก้ไขปลายทาง",
+  "lblMainDestPick": "เลือกปลายทาง…",
+  "tipMainFolder": "โฟลเดอร์ที่ดาวน์โหลดจะไป",
+  "lblDstCityFolder": "โฟลเดอร์ย่อยต่อเมือง",
+  "msgDstCityFolderHint": "พาโนรามาแต่ละภาพจะถูกจัดเก็บในโฟลเดอร์ที่ตั้งชื่อตามเมืองของภาพ เพื่อค้นหาชื่อ ตำแหน่งของภาพจะถูกส่งไปยัง Photon (ข้อมูล OpenStreetMap) หากไม่มีเมือง ไฟล์จะถูกจัดเก็บในโฟลเดอร์ปลายทางโดยตรง",
+  "errPanoCity": "ไม่สามารถค้นหาชื่อเมืองได้"
 }

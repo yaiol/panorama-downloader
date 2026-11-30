@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Dalam Barisan",
   "stPanoRowLooking": "Menganalisis…",
   "msgPanoCopyright": "Gambar-gambar ini adalah milik pemiliknya dan perkhidmatan yang mengehoskannya. Semak terma mereka sebelum anda menggunakannya.",
-  "errPanoFolder": "Pilih folder dahulu.",
   "errPanoPattern": "Nama fail ini memberikan nama yang sama kepada beberapa gambar: letakkan %p% atau %i% di dalamnya.",
   "errPanoNotAnId": "Bukan ID panorama, dan tiada pautan yang berkaitan dengannya.",
   "errPanoShortLink": "Pautan pendek ini tidak membawa kepada panorama. Tampal pautan tempat Street View, atau ID-nya.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Buat Asal",
   "tipPanoAreaClear": "Kosongkan",
   "btnPanoMapNew": "Baharu",
-  "btnPanoMapAll": "Semua"
+  "btnPanoMapAll": "Semua",
+  "tabStgDestinations": "Destinasi",
+  "lblDstName": "Nama",
+  "lblDstPreview": "Contoh",
+  "btnMngNew": "Baharu",
+  "btnMngDuplicate": "Gandakan",
+  "btnMngDelete": "Padam",
+  "msgMngReorderHint": "Seret entri untuk menukar susunan. Susunan yang sama digunakan dalam senarai tetingkap.",
+  "tipMainEditDestinations": "Edit destinasi",
+  "lblMainDestPick": "Pilih Destinasi…",
+  "tipMainFolder": "Folder tempat muat turun disimpan",
+  "lblDstCityFolder": "Sub-folder bagi setiap bandar",
+  "msgDstCityFolderHint": "Setiap panorama dimasukkan ke dalam folder yang dinamakan sempena bandarnya. Untuk mencari nama, kedudukannya dihantar ke Photon (data OpenStreetMap). Jika tiada bandar, fail akan dimasukkan ke dalam folder destinasi itu sendiri.",
+  "errPanoCity": "Nama bandar tidak dapat dicari."
 }

@@ -63,7 +63,6 @@
   "stPanoRowQueued": "בתור",
   "stPanoRowLooking": "מנתח…",
   "msgPanoCopyright": "התמונות שייכות לבעליהן ולשירות המארח אותן. בדוק את התנאים שלהם לפני השימוש בהן.",
-  "errPanoFolder": "בחר תיקייה תחילה.",
   "errPanoPattern": "שם קובץ זה נותן את אותו שם למספר תמונות: הכנס %p% או %i% לתוכו.",
   "errPanoNotAnId": "לא מזהה פנורמה, ואין קישור לאחד כזה.",
   "errPanoShortLink": "קישור מקוצר זה אינו מוביל לפנורמה. הדבק את הקישור של נקודת Street View, או את המזהה שלה.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "בטל",
   "tipPanoAreaClear": "נקה",
   "btnPanoMapNew": "חדשות",
-  "btnPanoMapAll": "הכל"
+  "btnPanoMapAll": "הכל",
+  "tabStgDestinations": "יעדים",
+  "lblDstName": "שם",
+  "lblDstPreview": "דוגמה",
+  "btnMngNew": "חדש",
+  "btnMngDuplicate": "שכפל",
+  "btnMngDelete": "מחק",
+  "msgMngReorderHint": "גרור פריט כדי לשנות את הסדר. אותו סדר משמש ברשימות החלון.",
+  "tipMainEditDestinations": "ערוך יעדים",
+  "lblMainDestPick": "בחר יעד…",
+  "tipMainFolder": "התיקייה שאליה עוברים ההורדות",
+  "lblDstCityFolder": "תיקיית משנה לכל עיר",
+  "msgDstCityFolderHint": "כל פנורמה נשמרת בתיקייה על שם העיר שלה. כדי למצוא את השם, מיקומה נשלח ל-Photon (נתוני OpenStreetMap). במקרה שאין עיר, הקובץ נשמר בתיקיית היעד עצמה.",
+  "errPanoCity": "לא ניתן היה לאתר את שם העיר."
 }

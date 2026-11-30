@@ -63,7 +63,6 @@
   "stPanoRowQueued": "En cola",
   "stPanoRowLooking": "Analizando…",
   "msgPanoCopyright": "As imaxes pertencen aos seus propietarios e ao servizo que as aloxa. Comprobe os seus termos antes de usalas.",
-  "errPanoFolder": "Escolla un cartafol primeiro.",
   "errPanoPattern": "Este nome de ficheiro dálle o mesmo nome a varias imaxes: poña %p% ou %i% nel.",
   "errPanoNotAnId": "Non é un ID de panorama, e non contén unha ligazón a un.",
   "errPanoShortLink": "Esta ligazón curta non leva a unha panorámica. Pegue a ligazón dun punto de Street View ou o seu ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Desfacer",
   "tipPanoAreaClear": "Limpar",
   "btnPanoMapNew": "Novas",
-  "btnPanoMapAll": "Todas"
+  "btnPanoMapAll": "Todas",
+  "tabStgDestinations": "Destinos",
+  "lblDstName": "Nome",
+  "lblDstPreview": "Exemplo",
+  "btnMngNew": "Novo",
+  "btnMngDuplicate": "Duplicar",
+  "btnMngDelete": "Eliminar",
+  "msgMngReorderHint": "Arrastre unha entrada para cambiar a orde. A mesma orde úsase nas listas da xanela.",
+  "tipMainEditDestinations": "Editar destinos",
+  "lblMainDestPick": "Escoller destino…",
+  "tipMainFolder": "O cartafol onde van as descargas",
+  "lblDstCityFolder": "Unha subcartafol por cidade",
+  "msgDstCityFolderHint": "Cada panorama vai nun cartafol co nome da súa cidade. Para atopar o nome, a súa posición envíase a Photon (datos de OpenStreetMap). Onde non hai cidade, o ficheiro vai no cartafol de destino.",
+  "errPanoCity": "Non se puido buscar o nome da cidade."
 }

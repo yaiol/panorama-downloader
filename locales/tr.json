@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Kuyrukta",
   "stPanoRowLooking": "Analiz ediliyor…",
   "msgPanoCopyright": "Resimler sahiplerine ve onları barındıran hizmete aittir. Kullanmadan önce şartlarını kontrol edin.",
-  "errPanoFolder": "Önce bir klasör seçin.",
   "errPanoPattern": "Bu dosya adı, birden fazla resme aynı adı verir: içine %p% veya %i% ekleyin.",
   "errPanoNotAnId": "Bir panorama kimliği değil ve içinde bir bağlantı yok.",
   "errPanoShortLink": "Bu kısa bağlantı bir panoramaya yönlendirmiyor. Bir Street View noktasının bağlantısını veya kimliğini yapıştırın.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Geri Al",
   "tipPanoAreaClear": "Temizle",
   "btnPanoMapNew": "Yeni",
-  "btnPanoMapAll": "Tümü"
+  "btnPanoMapAll": "Tümü",
+  "tabStgDestinations": "Hedefler",
+  "lblDstName": "Ad",
+  "lblDstPreview": "Örnek",
+  "btnMngNew": "Yeni",
+  "btnMngDuplicate": "Çoğalt",
+  "btnMngDelete": "Sil",
+  "msgMngReorderHint": "Sırayı değiştirmek için bir girişi sürükleyin. Aynı sıra pencerenin listelerinde kullanılır.",
+  "tipMainEditDestinations": "Hedefleri düzenle",
+  "lblMainDestPick": "Hedef Seç…",
+  "tipMainFolder": "İndirilenlerin gittiği klasör",
+  "lblDstCityFolder": "Şehre göre alt klasör",
+  "msgDstCityFolderHint": "Her panorama, şehrinin adını taşıyan bir klasöre gider. Adı bulmak için konumu Photon'a (OpenStreetMap verileri) gönderilir. Şehir yoksa, dosya doğrudan hedef klasöre gider.",
+  "errPanoCity": "Şehir adı bulunamadı."
 }

@@ -63,7 +63,6 @@
   "stPanoRowQueued": "In Warteschlange",
   "stPanoRowLooking": "Analysiere…",
   "msgPanoCopyright": "Die Bilder gehören ihren Eigentümern und dem Dienst, der sie hostet. Überprüfen Sie deren Bedingungen, bevor Sie sie verwenden.",
-  "errPanoFolder": "Wählen Sie zuerst einen Ordner.",
   "errPanoPattern": "Dieser Dateiname vergibt denselben Namen an mehrere Bilder: Fügen Sie %p% oder %i% ein.",
   "errPanoNotAnId": "Keine Panorama-ID und kein Link zu einer enthalten.",
   "errPanoShortLink": "Dieser Kurzlink führt nicht zu einem Panorama. Fügen Sie den Link zu einem Street View-Spot oder dessen ID ein.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Rückgängig",
   "tipPanoAreaClear": "Löschen",
   "btnPanoMapNew": "Neue",
-  "btnPanoMapAll": "Alle"
+  "btnPanoMapAll": "Alle",
+  "tabStgDestinations": "Ziele",
+  "lblDstName": "Name",
+  "lblDstPreview": "Beispiel",
+  "btnMngNew": "Neu",
+  "btnMngDuplicate": "Duplizieren",
+  "btnMngDelete": "Löschen",
+  "msgMngReorderHint": "Ziehen Sie einen Eintrag, um die Reihenfolge zu ändern. Dieselbe Reihenfolge wird in den Listen des Fensters verwendet.",
+  "tipMainEditDestinations": "Ziele bearbeiten",
+  "lblMainDestPick": "Ziel auswählen…",
+  "tipMainFolder": "Der Ordner, in den die Downloads gespeichert werden",
+  "lblDstCityFolder": "Ein Unterordner pro Stadt",
+  "msgDstCityFolderHint": "Jedes Panorama wird in einem Ordner abgelegt, der nach seiner Stadt benannt ist. Um den Namen zu finden, wird seine Position an Photon (OpenStreetMap-Daten) gesendet. Wo keine Stadt vorhanden ist, wird die Datei direkt im Zielordner abgelegt.",
+  "errPanoCity": "Der Stadtname konnte nicht ermittelt werden."
 }

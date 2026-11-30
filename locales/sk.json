@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Vo fronte",
   "stPanoRowLooking": "Analyzujem…",
   "msgPanoCopyright": "Obrázky patria ich vlastníkom a službe, ktorá ich hostí. Pred použitím si skontrolujte ich podmienky.",
-  "errPanoFolder": "Najprv vyberte priečinok.",
   "errPanoPattern": "Tento názov súboru dáva rovnaký názov viacerým obrázkom: vložte do neho %p% alebo %i%.",
   "errPanoNotAnId": "Nie je to ID panorámy a neobsahuje odkaz na ňu.",
   "errPanoShortLink": "Tento krátky odkaz nevedie k panoráme. Vložte odkaz na miesto v Street View alebo jeho ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Späť",
   "tipPanoAreaClear": "Vymazať",
   "btnPanoMapNew": "Nové",
-  "btnPanoMapAll": "Všetky"
+  "btnPanoMapAll": "Všetky",
+  "tabStgDestinations": "Ciele",
+  "lblDstName": "Názov",
+  "lblDstPreview": "Príklad",
+  "btnMngNew": "Nový",
+  "btnMngDuplicate": "Duplikovať",
+  "btnMngDelete": "Odstrániť",
+  "msgMngReorderHint": "Potiahnite položku pre zmenu poradia. Rovnaké poradie sa používa v zoznamoch okna.",
+  "tipMainEditDestinations": "Upraviť ciele",
+  "lblMainDestPick": "Vybrať cieľ…",
+  "tipMainFolder": "Priečinok, kam idú stiahnuté súbory",
+  "lblDstCityFolder": "Podpriečinok pre každé mesto",
+  "msgDstCityFolderHint": "Každá panoráma sa uloží do priečinka pomenovaného podľa mesta. Na zistenie názvu sa jej poloha odošle do Photon (údaje OpenStreetMap). Ak mesto nie je k dispozícii, súbor sa uloží priamo do cieľového priečinka.",
+  "errPanoCity": "Názov mesta sa nepodarilo vyhľadať."
 }

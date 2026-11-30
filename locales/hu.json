@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Sorban áll",
   "stPanoRowLooking": "Elemzés…",
   "msgPanoCopyright": "A képek a tulajdonosaiké és a őket tároló szolgáltatásé. Használat előtt ellenőrizze a feltételeiket.",
-  "errPanoFolder": "Először válasszon mappát.",
   "errPanoPattern": "Ez a fájlnév több képnek is ugyanazt a nevet adja: tegyen bele %p%-t vagy %i%-t.",
   "errPanoNotAnId": "Nem panoráma azonosító, és nem tartalmaz rá mutató linket.",
   "errPanoShortLink": "Ez a rövid hivatkozás nem vezet panorámához. Illessze be egy Street View pont hivatkozását vagy azonosítóját.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Visszavonás",
   "tipPanoAreaClear": "Törlés",
   "btnPanoMapNew": "Újak",
-  "btnPanoMapAll": "Összes"
+  "btnPanoMapAll": "Összes",
+  "tabStgDestinations": "Célhelyek",
+  "lblDstName": "Név",
+  "lblDstPreview": "Példa",
+  "btnMngNew": "Új",
+  "btnMngDuplicate": "Másolás",
+  "btnMngDelete": "Törlés",
+  "msgMngReorderHint": "Húzzon egy bejegyzést a sorrend megváltoztatásához. Ugyanez a sorrend használatos az ablak listáiban.",
+  "tipMainEditDestinations": "Célok szerkesztése",
+  "lblMainDestPick": "Úticél kiválasztása…",
+  "tipMainFolder": "A mappa, ahová a letöltések kerülnek",
+  "lblDstCityFolder": "Almappa városonként",
+  "msgDstCityFolderHint": "Minden panoráma a városáról elnevezett mappába kerül. A név megkereséséhez a pozícióját elküldi a Photonnak (OpenStreetMap adatok). Ha nincs város, a fájl magába a célmappába kerül.",
+  "errPanoCity": "A város nevét nem sikerült megkeresni."
 }

@@ -19,8 +19,11 @@ pub struct Net {
     cookie: Option<String>,
 }
 
-/// The only addresses a cookie is ever sent to.
+/// The addresses a cookie is ever sent to: the Maps ones (any under this one) …
 const COOKIE_ADDRESS: &str = "https://www.google.com/maps/";
+
+/// … and the list of the signed-in accounts (this one alone, see `ask_accounts`).
+pub const ACCOUNTS_ADDRESS: &str = "https://accounts.google.com/ListAccounts?gpsia=1&source=ChromiumBrowser&json=standard";
 
 /// How many redirects a short link may take before it is given up on.
 const MAX_HOPS: usize = 6;
@@ -66,6 +69,23 @@ impl Net {
     pub fn with_cookie(mut self, cookie: Option<String>) -> Self {
         self.cookie = cookie;
         self
+    }
+
+    /// The accounts of a session, as Google answers its own browser: one request, no retry, and a redirect is not
+    /// followed. `None` for anything but a 200 answer. `cookie` is the header for `ACCOUNTS_ADDRESS`.
+    pub fn ask_accounts(&self, cookie: &str) -> Option<String> {
+        let mut response = self
+            .hops
+            .post(ACCOUNTS_ADDRESS)
+            .header("Cookie", cookie)
+            .header("Origin", "https://www.google.com")
+            .header("Content-Type", "application/x-www-form-urlencoded")
+            .send(" ")
+            .ok()?;
+        if response.status().as_u16() != 200 {
+            return None;
+        }
+        response.body_mut().with_config().limit(1024 * 1024).read_to_string().ok()
     }
 
     /// One request, no retry. The status and the whole body.

@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Ve frontě",
   "stPanoRowLooking": "Analyzuji…",
   "msgPanoCopyright": "Obrázky patří jejich vlastníkům a službě, která je hostuje. Před použitím si zkontrolujte jejich podmínky.",
-  "errPanoFolder": "Nejprve vyberte složku.",
   "errPanoPattern": "Tento název souboru dává stejný název několika obrázkům: vložte do něj %p% nebo %i%.",
   "errPanoNotAnId": "Není to ID panoramy a neobsahuje odkaz na ni.",
   "errPanoShortLink": "Tento zkrácený odkaz nevede k panoramatu. Vložte odkaz na místo ve Street View nebo jeho ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Zpět",
   "tipPanoAreaClear": "Vymazat",
   "btnPanoMapNew": "Nové",
-  "btnPanoMapAll": "Všechny"
+  "btnPanoMapAll": "Všechny",
+  "tabStgDestinations": "Cíle",
+  "lblDstName": "Název",
+  "lblDstPreview": "Příklad",
+  "btnMngNew": "Nový",
+  "btnMngDuplicate": "Duplikovat",
+  "btnMngDelete": "Smazat",
+  "msgMngReorderHint": "Přetáhněte položku pro změnu pořadí. Stejné pořadí se používá v seznamech okna.",
+  "tipMainEditDestinations": "Upravit cíle",
+  "lblMainDestPick": "Vybrat cíl…",
+  "tipMainFolder": "Složka, do které se ukládají stažené soubory",
+  "lblDstCityFolder": "Podsložka pro každé město",
+  "msgDstCityFolderHint": "Každé panorama se uloží do složky pojmenované podle města. Pro zjištění názvu se jeho pozice odešle do Photon (data OpenStreetMap). Pokud město není k dispozici, soubor se uloží přímo do cílové složky.",
+  "errPanoCity": "Název města se nepodařilo vyhledat."
 }

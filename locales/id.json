@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Dalam Antrean",
   "stPanoRowLooking": "Menganalisis…",
   "msgPanoCopyright": "Gambar-gambar ini milik pemiliknya dan layanan yang menghostingnya. Periksa ketentuannya sebelum Anda menggunakannya.",
-  "errPanoFolder": "Pilih folder terlebih dahulu.",
   "errPanoPattern": "Nama file ini memberikan nama yang sama untuk beberapa gambar: masukkan %p% atau %i% di dalamnya.",
   "errPanoNotAnId": "Bukan ID panorama, dan tidak ada tautan yang mengarah ke sana.",
   "errPanoShortLink": "Tautan pendek ini tidak mengarah ke panorama. Tempel tautan titik Street View, atau ID-nya.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Urungkan",
   "tipPanoAreaClear": "Bersihkan",
   "btnPanoMapNew": "Baru",
-  "btnPanoMapAll": "Semua"
+  "btnPanoMapAll": "Semua",
+  "tabStgDestinations": "Tujuan",
+  "lblDstName": "Nama",
+  "lblDstPreview": "Contoh",
+  "btnMngNew": "Baru",
+  "btnMngDuplicate": "Duplikat",
+  "btnMngDelete": "Hapus",
+  "msgMngReorderHint": "Seret entri untuk mengubah urutan. Urutan yang sama digunakan dalam daftar jendela.",
+  "tipMainEditDestinations": "Edit tujuan",
+  "lblMainDestPick": "Pilih Tujuan…",
+  "tipMainFolder": "Folder tempat unduhan disimpan",
+  "lblDstCityFolder": "Subfolder per kota",
+  "msgDstCityFolderHint": "Setiap panorama masuk ke dalam folder yang dinamai sesuai kotanya. Untuk menemukan nama, posisinya dikirim ke Photon (data OpenStreetMap). Jika tidak ada kota, file akan masuk ke folder tujuan itu sendiri.",
+  "errPanoCity": "Nama kota tidak dapat dicari."
 }

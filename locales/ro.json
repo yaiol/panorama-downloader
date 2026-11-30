@@ -63,7 +63,6 @@
   "stPanoRowQueued": "În așteptare",
   "stPanoRowLooking": "Se analizează…",
   "msgPanoCopyright": "Imaginile aparțin proprietarilor lor și serviciului care le găzduiește. Verificați termenii și condițiile înainte de a le utiliza.",
-  "errPanoFolder": "Alegeți mai întâi un folder.",
   "errPanoPattern": "Acest nume de fișier dă același nume mai multor imagini: includeți %p% sau %i%.",
   "errPanoNotAnId": "Nu este un ID de panoramă și nu conține un link către unul.",
   "errPanoShortLink": "Acest link scurt nu duce la o panoramă. Lipește linkul unui punct Street View sau ID-ul acestuia.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Anulează",
   "tipPanoAreaClear": "Golește",
   "btnPanoMapNew": "Noi",
-  "btnPanoMapAll": "Toate"
+  "btnPanoMapAll": "Toate",
+  "tabStgDestinations": "Destinații",
+  "lblDstName": "Nume",
+  "lblDstPreview": "Exemplu",
+  "btnMngNew": "Nou",
+  "btnMngDuplicate": "Duplicare",
+  "btnMngDelete": "Ștergere",
+  "msgMngReorderHint": "Trageți o intrare pentru a schimba ordinea. Aceeași ordine este utilizată în listele ferestrei.",
+  "tipMainEditDestinations": "Editați destinații",
+  "lblMainDestPick": "Alege destinația…",
+  "tipMainFolder": "Dosarul în care se duc descărcările",
+  "lblDstCityFolder": "Un subdosar per oraș",
+  "msgDstCityFolderHint": "Fiecare panoramă este plasată într-un dosar numit după orașul său. Pentru a găsi numele, poziția sa este trimisă către Photon (date OpenStreetMap). Acolo unde nu există oraș, fișierul merge în dosarul de destinație în sine.",
+  "errPanoCity": "Numele orașului nu a putut fi căutat."
 }

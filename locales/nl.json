@@ -63,7 +63,6 @@
   "stPanoRowQueued": "In wachtrij",
   "stPanoRowLooking": "Analyseren…",
   "msgPanoCopyright": "De afbeeldingen behoren toe aan hun eigenaren en aan de dienst die ze host. Controleer hun voorwaarden voordat u ze gebruikt.",
-  "errPanoFolder": "Kies eerst een map.",
   "errPanoPattern": "Deze bestandsnaam geeft meerdere afbeeldingen dezelfde naam: voeg %p% of %i% toe.",
   "errPanoNotAnId": "Geen panorama-ID, en geen link naar een.",
   "errPanoShortLink": "Deze verkorte link leidt niet naar een panorama. Plak de link van een Street View-locatie of de ID ervan.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Ongedaan maken",
   "tipPanoAreaClear": "Wissen",
   "btnPanoMapNew": "Nieuwe",
-  "btnPanoMapAll": "Alle"
+  "btnPanoMapAll": "Alle",
+  "tabStgDestinations": "Bestemmingen",
+  "lblDstName": "Naam",
+  "lblDstPreview": "Voorbeeld",
+  "btnMngNew": "Nieuw",
+  "btnMngDuplicate": "Dupliceren",
+  "btnMngDelete": "Verwijderen",
+  "msgMngReorderHint": "Sleep een item om de volgorde te wijzigen. Dezelfde volgorde wordt gebruikt in de lijsten van het venster.",
+  "tipMainEditDestinations": "Bestemmingen bewerken",
+  "lblMainDestPick": "Bestemming kiezen…",
+  "tipMainFolder": "De map waar de downloads naartoe gaan",
+  "lblDstCityFolder": "Een submap per stad",
+  "msgDstCityFolderHint": "Elk panorama wordt in een map geplaatst die is vernoemd naar de stad. Om de naam te vinden, wordt de positie naar Photon (OpenStreetMap-gegevens) gestuurd. Waar geen stad is, gaat het bestand naar de doelmap zelf.",
+  "errPanoCity": "De stadsnaam kon niet worden opgezocht."
 }

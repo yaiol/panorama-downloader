@@ -63,7 +63,6 @@
   "stPanoRowQueued": "В очереди",
   "stPanoRowLooking": "Анализирую…",
   "msgPanoCopyright": "Изображения принадлежат их владельцам и сервису, который их размещает. Проверьте их условия перед использованием.",
-  "errPanoFolder": "Сначала выберите папку.",
   "errPanoPattern": "Это имя файла дает одинаковое имя нескольким изображениям: добавьте %p% или %i%.",
   "errPanoNotAnId": "Не является ID панорамы и не содержит ссылки на нее.",
   "errPanoShortLink": "Эта короткая ссылка не ведет к панораме. Вставьте ссылку на точку Street View или ее ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Отменить",
   "tipPanoAreaClear": "Очистить",
   "btnPanoMapNew": "Новые",
-  "btnPanoMapAll": "Все"
+  "btnPanoMapAll": "Все",
+  "tabStgDestinations": "Назначения",
+  "lblDstName": "Имя",
+  "lblDstPreview": "Пример",
+  "btnMngNew": "Новый",
+  "btnMngDuplicate": "Дублировать",
+  "btnMngDelete": "Удалить",
+  "msgMngReorderHint": "Перетащите запись, чтобы изменить порядок. Тот же порядок используется в списках окна.",
+  "tipMainEditDestinations": "Изменить места назначения",
+  "lblMainDestPick": "Выбрать пункт назначения…",
+  "tipMainFolder": "Папка, куда сохраняются загрузки",
+  "lblDstCityFolder": "Подпапка для каждого города",
+  "msgDstCityFolderHint": "Каждая панорама помещается в папку, названную в честь её города. Для определения названия её позиция отправляется в Photon (данные OpenStreetMap). Если города нет, файл помещается в саму папку назначения.",
+  "errPanoCity": "Не удалось найти название города."
 }

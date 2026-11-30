@@ -63,7 +63,6 @@
   "stPanoRowQueued": "En cola",
   "stPanoRowLooking": "Analizando…",
   "msgPanoCopyright": "Las imágenes pertenecen a sus propietarios y al servicio que las aloja. Consulte sus términos antes de usarlas.",
-  "errPanoFolder": "Elige una carpeta primero.",
   "errPanoPattern": "Este nombre de archivo da el mismo nombre a varias imágenes: incluye %p% o %i%.",
   "errPanoNotAnId": "No es un ID de panorama y no contiene un enlace a uno.",
   "errPanoShortLink": "Este enlace corto no lleva a una panorámica. Pegue el enlace de un punto de Street View o su ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Deshacer",
   "tipPanoAreaClear": "Borrar",
   "btnPanoMapNew": "Nuevas",
-  "btnPanoMapAll": "Todas"
+  "btnPanoMapAll": "Todas",
+  "tabStgDestinations": "Destinos",
+  "lblDstName": "Nombre",
+  "lblDstPreview": "Ejemplo",
+  "btnMngNew": "Nuevo",
+  "btnMngDuplicate": "Duplicar",
+  "btnMngDelete": "Eliminar",
+  "msgMngReorderHint": "Arrastre una entrada para cambiar el orden. El mismo orden se utiliza en las listas de la ventana.",
+  "tipMainEditDestinations": "Editar destinos",
+  "lblMainDestPick": "Elegir destino…",
+  "tipMainFolder": "La carpeta a la que van las descargas",
+  "lblDstCityFolder": "Una subcarpeta por ciudad",
+  "msgDstCityFolderHint": "Cada panorama se guarda en una carpeta con el nombre de su ciudad. Para encontrar el nombre, su posición se envía a Photon (datos de OpenStreetMap). Si no hay ciudad, el archivo se guarda en la carpeta de destino.",
+  "errPanoCity": "No se pudo buscar el nombre de la ciudad."
 }

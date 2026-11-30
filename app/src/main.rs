@@ -7,10 +7,12 @@ mod area_view;
 mod catalog;
 mod google;
 mod i18n;
+mod icons;
 mod library_view;
 mod links;
 mod list;
 mod list_view;
+mod manager;
 mod map;
 mod place;
 mod settings;
@@ -20,20 +22,21 @@ mod viewer;
 mod window_accent;
 mod window_menu;
 
-use catalog::{UisBarWindow, UisAppHeader, UisIcoGithub, UisBtnNews, UisBtnUpdate, UisNewsLoader, UisStgView, news};
+use catalog::{UisAppTab, UisBarWindow, UisAppHeader, UisIcoGithub, UisBtnNews, UisBtnUpdate, UisNewsLoader, UisStgView, news};
 use dioxus::prelude::*;
 use dioxus_free_icons::{
     Icon,
-    icons::ld_icons::{LdCircleHelp, LdSettings},
+    icons::ld_icons::{LdCircleHelp, LdFolder, LdSettings},
 };
 use settings::Settings;
 
-const CSS: [&str; 7] = [
+const CSS: [&str; 8] = [
     include_str!("../assets/uis-colors.css"),
     include_str!("../assets/uis-app.css"),
     include_str!("../assets/uis-sld.css"),
     include_str!("../assets/uis-fld-labelled.css"),
     include_str!("../assets/uis-listview.css"),
+    include_str!("../assets/uis-lvw-editor.css"),
     include_str!("../assets/uis-bar-window.css"),
     include_str!("../assets/app.css"),
 ];
@@ -128,7 +131,10 @@ fn App() -> Element {
     let mut lang = use_signal(|| saved.lang.clone());
     let mut theme = use_signal(|| saved.theme.clone());
     let options = use_signal(|| saved.options.clone());
+    let places = use_signal(|| saved.places.clone());
     let mut settings_open = use_signal(|| false);
+    // The Settings tab on screen: empty = the first one.
+    let mut settings_tab = use_signal(String::new);
     // The window bar shows maximize or restore: the window says which, and says so again whenever its size
     // changes (the bar's own button is one way among several: a snap, Win+Up, a double click).
     let mut maximized = use_signal(|| dioxus::desktop::window().is_maximized());
@@ -179,7 +185,7 @@ fn App() -> Element {
     // The panoramas added to the list, and their download: both go on whatever view is on screen.
     let list = list_view::ListState::new();
     // The Search view's area, its search and what it found: the search goes on whatever view is on screen too.
-    let area = area_view::AreaState::new();
+    let area = area_view::AreaState::new(saved.search);
 
     // <html> carries the language, its text direction and the theme: the catalog CSS keys off
     // `data-theme`, and a right-to-left language needs `dir` for the webview's own text engine.
@@ -194,7 +200,8 @@ fn App() -> Element {
     });
 
     // Every change persists immediately, so leaving the settings page is plain navigation.
-    use_effect(move || settings::save(&Settings { lang: lang(), theme: theme(), options: options() }));
+    let searched = area.clone();
+    use_effect(move || settings::save(&Settings { lang: lang(), theme: theme(), options: options(), places: places(), search: searched.chosen_density() }));
 
     let code = lang();
     let t = |key: &str| i18n::t(&code, key);
@@ -202,6 +209,7 @@ fn App() -> Element {
     let tip_settings = t("tipHdrSettings");
     let (tip_minimize, tip_maximize, tip_restore, tip_close) = (t("tipWinMinimize"), t("tipWinMaximize"), t("tipWinRestore"), t("tipWinClose"));
     let lbl_news = t("lblStgGeneralNews");
+    let tab_destinations = t("tabStgDestinations");
 
     let version = app_version_build();
     // The app's own icon, shown at the start of the window bar: the file the executable carries, as a page picture.
@@ -238,7 +246,11 @@ fn App() -> Element {
                     title: "{tip_settings}",
                     "aria-label": "{tip_settings}",
                     "aria-pressed": "{settings_open()}",
-                    onclick: move |_| settings_open.toggle(),
+                    onclick: move |_| {
+                        // The gear opens the first tab, whatever was last shown.
+                        settings_tab.set(String::new());
+                        settings_open.toggle();
+                    },
                     Icon { width: 14, height: 14, icon: LdSettings }
                 }
                 button {
@@ -273,11 +285,14 @@ fn App() -> Element {
                     area_view::SearchButton { lang: lang(), state: area.clone() }
                 }
                 if !pano.on() && tab() == view::Tab::List {
-                    list_view::ListButtons { lang: lang(), list, options }
+                    list_view::ListButtons { lang: lang(), list, options, places }
                 }
                 if !pano.on() && tab() == view::Tab::Map {
-                    library_view::SelectFolderButton { lang: lang(), options, state: library }
+                    library_view::SelectFolderButton { lang: lang(), places, state: library }
                 }
+                // At the header's right end, on every view.
+                span { class: "uis-bar-spacer" }
+                area_view::AccountButton { lang: lang(), state: area.clone() }
             }
             // .uis-app-main = the growable content region. It is also the anchor for any
             // content-scoped overlay (settings, file drop).
@@ -307,10 +322,37 @@ fn App() -> Element {
                                 }
                             }
                         }),
+                        app_tabs: vec![
+                            UisAppTab {
+                                key: manager::DESTINATIONS.to_owned(),
+                                label: tab_destinations.clone(),
+                                icon: rsx! { Icon { width: 14, height: 14, icon: LdFolder } },
+                            },
+                        ],
+                        initial_tab: settings_tab(),
+                        on_tab: move |key: String| settings_tab.set(key),
+                        app_page: Some(rsx! {
+                            if settings_tab() == manager::DESTINATIONS {
+                                manager::DestinationEditor { lang: lang(), places }
+                            }
+                        }),
                     }
                 }
                 div { class: "uis-app-scroll uis-app-scroll-y workspace",
-                    view::View { lang: lang(), options, tab, library, pano, list, area }
+                    view::View {
+                        lang: lang(),
+                        options,
+                        places,
+                        tab,
+                        library,
+                        pano,
+                        list,
+                        area,
+                        on_manage: move |_| {
+                            settings_tab.set(manager::DESTINATIONS.to_owned());
+                            settings_open.set(true);
+                        },
+                    }
                 }
                 if pano.on() {
                     viewer::PanoView { lang: lang(), pano }

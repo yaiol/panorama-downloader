@@ -63,7 +63,6 @@
   "stPanoRowQueued": "I kø",
   "stPanoRowLooking": "Analyserer…",
   "msgPanoCopyright": "Bildene tilhører deres eiere og tjenesten som hoster dem. Sjekk deres vilkår før du bruker dem.",
-  "errPanoFolder": "Velg en mappe først.",
   "errPanoPattern": "Dette filnavnet gir samme navn til flere bilder: legg inn %p% eller %i%.",
   "errPanoNotAnId": "Ikke en panorama-ID, og ingen lenke til en.",
   "errPanoShortLink": "Denne kortlenken fører ikke til et panorama. Lim inn lenken til et Street View-sted, eller dets ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Angre",
   "tipPanoAreaClear": "Tøm",
   "btnPanoMapNew": "Nye",
-  "btnPanoMapAll": "Alle"
+  "btnPanoMapAll": "Alle",
+  "tabStgDestinations": "Destinasjoner",
+  "lblDstName": "Navn",
+  "lblDstPreview": "Eksempel",
+  "btnMngNew": "Ny",
+  "btnMngDuplicate": "Dupliser",
+  "btnMngDelete": "Slett",
+  "msgMngReorderHint": "Dra et element for å endre rekkefølgen. Samme rekkefølge brukes i vinduets lister.",
+  "tipMainEditDestinations": "Rediger destinasjoner",
+  "lblMainDestPick": "Velg destinasjon…",
+  "tipMainFolder": "Mappen nedlastningene går til",
+  "lblDstCityFolder": "En undermappe per by",
+  "msgDstCityFolderHint": "Hvert panorama legges i en mappe oppkalt etter byen. For å finne navnet sendes posisjonen til Photon (OpenStreetMap-data). Der det ikke er en by, legges filen i destinasjonsmappen selv.",
+  "errPanoCity": "Bynavnet kunne ikke slås opp."
 }

@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Imepangwa",
   "stPanoRowLooking": "Inachambua…",
   "msgPanoCopyright": "Picha ni za wamiliki wao na huduma inayozihifadhi. Angalia masharti yao kabla ya kuzitumia.",
-  "errPanoFolder": "Chagua folda kwanza.",
   "errPanoPattern": "Jina hili la faili linatoa jina moja kwa picha kadhaa: weka %p% au %i% ndani yake.",
   "errPanoNotAnId": "Sio kitambulisho cha panorama, na hakuna kiungo chenye kimoja ndani yake.",
   "errPanoShortLink": "Kiungo hiki kifupi hakielekezi kwenye panorama. Bandika kiungo cha eneo la Street View, au kitambulisho chake.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Tendua",
   "tipPanoAreaClear": "Futa",
   "btnPanoMapNew": "Mpya",
-  "btnPanoMapAll": "Zote"
+  "btnPanoMapAll": "Zote",
+  "tabStgDestinations": "Maeneo",
+  "lblDstName": "Jina",
+  "lblDstPreview": "Mfano",
+  "btnMngNew": "Mpya",
+  "btnMngDuplicate": "Nakili",
+  "btnMngDelete": "Futa",
+  "msgMngReorderHint": "Buruta kipengee ili kubadilisha mpangilio. Mpangilio huo huo hutumika katika orodha za dirisha.",
+  "tipMainEditDestinations": "Hariri maeneo lengwa",
+  "lblMainDestPick": "Chagua Mahali…",
+  "tipMainFolder": "Folda ambapo vipakuliwa huenda",
+  "lblDstCityFolder": "Folda ndogo kwa kila jiji",
+  "msgDstCityFolderHint": "Kila panorama huwekwa kwenye folda iliyopewa jina la jiji lake. Ili kupata jina, nafasi yake inatumwa kwa Photon (data ya OpenStreetMap). Ambapo hakuna jiji, faili huwekwa kwenye folda ya marudio yenyewe.",
+  "errPanoCity": "Jina la jiji halikuweza kutafutwa."
 }

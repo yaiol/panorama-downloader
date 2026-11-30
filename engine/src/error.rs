@@ -25,6 +25,8 @@ pub enum ErrKind {
     Tiles,
     /// The picture could not be written in the chosen format.
     Encode,
+    /// The town the picture was taken in could not be looked up (a destination with a sub-folder per city).
+    City,
     /// The file could not be saved.
     Save,
     /// A file of that name is already there.

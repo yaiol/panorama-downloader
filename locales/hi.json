@@ -63,7 +63,6 @@
   "stPanoRowQueued": "कतारबद्ध",
   "stPanoRowLooking": "विश्लेषण कर रहा है…",
   "msgPanoCopyright": "चित्र उनके मालिकों और उन्हें होस्ट करने वाली सेवा के हैं। उनका उपयोग करने से पहले उनकी शर्तों की जाँच करें।",
-  "errPanoFolder": "पहले एक फ़ोल्डर चुनें।",
   "errPanoPattern": "यह फ़ाइल नाम कई चित्रों को एक ही नाम देता है: इसमें %p% या %i% डालें।",
   "errPanoNotAnId": "पैनोरमा आईडी नहीं है, और इसमें कोई लिंक भी नहीं है।",
   "errPanoShortLink": "यह छोटा लिंक किसी पैनोरमा पर नहीं ले जाता है। किसी स्ट्रीट व्यू स्पॉट का लिंक या उसकी आईडी पेस्ट करें।",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "पूर्ववत करें",
   "tipPanoAreaClear": "साफ़ करें",
   "btnPanoMapNew": "नई",
-  "btnPanoMapAll": "सभी"
+  "btnPanoMapAll": "सभी",
+  "tabStgDestinations": "गंतव्य",
+  "lblDstName": "नाम",
+  "lblDstPreview": "उदाहरण",
+  "btnMngNew": "नया",
+  "btnMngDuplicate": "डुप्लिकेट करें",
+  "btnMngDelete": "मिटाएँ",
+  "msgMngReorderHint": "क्रम बदलने के लिए किसी प्रविष्टि को खींचें। विंडो की सूचियों में भी इसी क्रम का उपयोग किया जाता है।",
+  "tipMainEditDestinations": "गंतव्य संपादित करें",
+  "lblMainDestPick": "गंतव्य चुनें…",
+  "tipMainFolder": "वह फ़ोल्डर जहाँ डाउनलोड जाते हैं",
+  "lblDstCityFolder": "प्रत्येक शहर के लिए एक उप-फ़ोल्डर",
+  "msgDstCityFolderHint": "प्रत्येक पैनोरमा उसके शहर के नाम वाले फ़ोल्डर में जाता है। नाम खोजने के लिए, उसकी स्थिति Photon (OpenStreetMap डेटा) को भेजी जाती है। जहाँ कोई शहर नहीं है, फ़ाइल गंतव्य फ़ोल्डर में ही जाती है।",
+  "errPanoCity": "शहर का नाम नहीं मिल सका।"
 }

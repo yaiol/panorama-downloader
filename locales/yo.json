@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Ti tẹle",
   "stPanoRowLooking": "Nṣe itupalẹ…",
   "msgPanoCopyright": "Àwọn àwòrán jẹ́ ti àwọn oníṣe wọn àti iṣẹ́ tí ó gbà wọ́n lálejò. Ṣàyẹ̀wò àwọn àdéhùn wọn kí o tó lò wọ́n.",
-  "errPanoFolder": "Yan folda kan ni akọkọ.",
   "errPanoPattern": "Orukọ faili yii fun awọn aworan pupọ ni orukọ kanna: fi %p% tabi %i% si i.",
   "errPanoNotAnId": "Kii ṣe ID panorama, ati pe ko si ọna asopọ pẹlu rẹ.",
   "errPanoShortLink": "Ọna asopọ kukuru yii ko lọ si aworan panorama. Lẹẹ ọna asopọ ti ipo Street View, tabi ID rẹ.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Fagilee",
   "tipPanoAreaClear": "Nu kuro",
   "btnPanoMapNew": "Titun",
-  "btnPanoMapAll": "Gbogbo"
+  "btnPanoMapAll": "Gbogbo",
+  "tabStgDestinations": "Ibi-ajo",
+  "lblDstName": "Orukọ",
+  "lblDstPreview": "Àpẹẹrẹ",
+  "btnMngNew": "Titun",
+  "btnMngDuplicate": "Ṣe ẹda",
+  "btnMngDelete": "Paarẹ",
+  "msgMngReorderHint": "Fa ìwọlé kan láti yí ìtòlẹ́sẹẹsẹ padà. Ìtòlẹ́sẹẹsẹ kan náà ni a lò nínú àwọn àtòjọ ojú-ìwé náà.",
+  "tipMainEditDestinations": "Ṣatunkọ awọn ibi-ajo",
+  "lblMainDestPick": "Yan Ibi-ajo…",
+  "tipMainFolder": "Folda ti awọn igbasilẹ lọ si",
+  "lblDstCityFolder": "Fọ́dà abẹ́lẹ̀ fún ìlú kọ̀ọ̀kan",
+  "msgDstCityFolderHint": "Gbogbo aworan panorama lọ sinu folda ti a darukọ lẹhin ilu rẹ. Lati wa orukọ naa, ipo rẹ ni a firanṣẹ si Photon (data OpenStreetMap). Nibi ti ko si ilu, faili naa lọ sinu folda ibi-afẹde funrararẹ.",
+  "errPanoCity": "Ko le wa orukọ ilu naa."
 }

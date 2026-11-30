@@ -63,7 +63,6 @@
   "stPanoRowQueued": "キュー済み",
   "stPanoRowLooking": "分析中…",
   "msgPanoCopyright": "画像は所有者およびホストサービスに帰属します。使用する前に利用規約を確認してください。",
-  "errPanoFolder": "まずフォルダを選択してください。",
   "errPanoPattern": "このファイル名は複数の画像に同じ名前を付けます: %p% または %i% を含めてください。",
   "errPanoNotAnId": "パノラマIDではありません。また、関連するリンクもありません。",
   "errPanoShortLink": "このショートリンクはパノラマに繋がりません。ストリートビューの地点のリンクまたはそのIDを貼り付けてください。",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "元に戻す",
   "tipPanoAreaClear": "クリア",
   "btnPanoMapNew": "新規",
-  "btnPanoMapAll": "全て"
+  "btnPanoMapAll": "全て",
+  "tabStgDestinations": "保存先",
+  "lblDstName": "名前",
+  "lblDstPreview": "例",
+  "btnMngNew": "新規",
+  "btnMngDuplicate": "複製",
+  "btnMngDelete": "削除",
+  "msgMngReorderHint": "項目をドラッグして順序を変更します。同じ順序がウィンドウのリストで使用されます。",
+  "tipMainEditDestinations": "送信先を編集",
+  "lblMainDestPick": "目的地を選択…",
+  "tipMainFolder": "ダウンロードが保存されるフォルダー",
+  "lblDstCityFolder": "都市ごとのサブフォルダー",
+  "msgDstCityFolderHint": "各パノラマは、その都市名にちなんだフォルダーに保存されます。名前を見つけるために、その位置はPhoton（OpenStreetMapデータ）に送信されます。都市がない場合、ファイルは宛先フォルダー自体に保存されます。",
+  "errPanoCity": "市区町村名を検索できませんでした。"
 }

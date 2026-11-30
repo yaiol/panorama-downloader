@@ -63,7 +63,6 @@
   "stPanoRowQueued": "A jere",
   "stPanoRowLooking": "Ana nazari…",
   "msgPanoCopyright": "Hotunan mallakin masu su ne da kuma sabis ɗin da ke karɓar bakuncinsu. Bincika sharuɗɗansu kafin amfani da su.",
-  "errPanoFolder": "Zaɓi babban fayil da farko.",
   "errPanoPattern": "Wannan sunan fayil yana ba da suna ɗaya ga hotuna da yawa: saka %p% ko %i% a ciki.",
   "errPanoNotAnId": "Ba ID na panorama ba ne, kuma babu hanyar haɗi da ke ciki.",
   "errPanoShortLink": "Wannan gajeren hanyar haɗi baya kaiwa ga panorama. Manna hanyar haɗi ta wani wuri na Street View, ko ID ɗinsa.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Warware",
   "tipPanoAreaClear": "Share",
   "btnPanoMapNew": "Sabbi",
-  "btnPanoMapAll": "Duka"
+  "btnPanoMapAll": "Duka",
+  "tabStgDestinations": "Wuraren ajiya",
+  "lblDstName": "Suna",
+  "lblDstPreview": "Misali",
+  "btnMngNew": "Sabon",
+  "btnMngDuplicate": "Kwafi",
+  "btnMngDelete": "Share",
+  "msgMngReorderHint": "Ja shigarwa don canza tsari. Ana amfani da tsari iri ɗaya a cikin jerin taga.",
+  "tipMainEditDestinations": "Gyara wuraren zuwa",
+  "lblMainDestPick": "Zaɓi Makoma…",
+  "tipMainFolder": "Jakar da abubuwan da aka sauke ke zuwa",
+  "lblDstCityFolder": "Babban fayil na kowane birni",
+  "msgDstCityFolderHint": "Kowane hoton panorama yana shiga cikin babban fayil mai suna bayan birninsa. Don nemo sunan, ana aika matsayinsa zuwa Photon (bayanin OpenStreetMap). Inda babu birni, fayil ɗin yana shiga cikin babban fayil ɗin da aka nufa.",
+  "errPanoCity": "Ba a iya nemo sunan birnin ba."
 }

@@ -63,7 +63,6 @@
   "stPanoRowQueued": "En cua",
   "stPanoRowLooking": "Analitzant…",
   "msgPanoCopyright": "Les imatges pertanyen als seus propietaris i al servei que les allotja. Consulteu-ne els termes abans d'utilitzar-les.",
-  "errPanoFolder": "Trieu una carpeta primer.",
   "errPanoPattern": "Aquest nom de fitxer dóna el mateix nom a diverses imatges: poseu-hi %p% o %i%.",
   "errPanoNotAnId": "No és un ID de panorama, i no hi ha cap enllaç amb un.",
   "errPanoShortLink": "Aquest enllaç curt no porta a una panoràmica. Enganxeu l'enllaç d'un punt de Street View o el seu ID.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Desfés",
   "tipPanoAreaClear": "Neteja",
   "btnPanoMapNew": "Noves",
-  "btnPanoMapAll": "Totes"
+  "btnPanoMapAll": "Totes",
+  "tabStgDestinations": "Destinacions",
+  "lblDstName": "Nom",
+  "lblDstPreview": "Exemple",
+  "btnMngNew": "Nou",
+  "btnMngDuplicate": "Duplicar",
+  "btnMngDelete": "Suprimir",
+  "msgMngReorderHint": "Arrossegueu una entrada per canviar l'ordre. El mateix ordre s'utilitza a les llistes de la finestra.",
+  "tipMainEditDestinations": "Edita les destinacions",
+  "lblMainDestPick": "Tria la destinació…",
+  "tipMainFolder": "La carpeta on van les descàrregues",
+  "lblDstCityFolder": "Una subcarpeta per ciutat",
+  "msgDstCityFolderHint": "Cada panorama va a una carpeta amb el nom de la seva ciutat. Per trobar el nom, la seva posició s'envia a Photon (dades d'OpenStreetMap). Quan no hi ha ciutat, el fitxer va a la carpeta de destinació.",
+  "errPanoCity": "No s'ha pogut cercar el nom de la ciutat."
 }

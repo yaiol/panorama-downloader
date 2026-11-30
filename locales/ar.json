@@ -63,7 +63,6 @@
   "stPanoRowQueued": "في قائمة الانتظار",
   "stPanoRowLooking": "جارٍ التحليل…",
   "msgPanoCopyright": "الصور مملوكة لأصحابها وللخدمة التي تستضيفها. تحقق من شروطهم قبل استخدامها.",
-  "errPanoFolder": "اختر مجلدًا أولاً.",
   "errPanoPattern": "اسم الملف هذا يعطي نفس الاسم لعدة صور: ضع %p% أو %i% فيه.",
   "errPanoNotAnId": "ليس معرف بانوراما، ولا يوجد رابط به.",
   "errPanoShortLink": "هذا الرابط المختصر لا يؤدي إلى بانوراما. الصق رابط موقع Street View، أو معرّفه.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "تراجع",
   "tipPanoAreaClear": "مسح",
   "btnPanoMapNew": "الجديدة",
-  "btnPanoMapAll": "الكل"
+  "btnPanoMapAll": "الكل",
+  "tabStgDestinations": "الوجهات",
+  "lblDstName": "الاسم",
+  "lblDstPreview": "مثال",
+  "btnMngNew": "جديد",
+  "btnMngDuplicate": "تكرار",
+  "btnMngDelete": "حذف",
+  "msgMngReorderHint": "اسحب إدخالاً لتغيير الترتيب. يُستخدم نفس الترتيب في قوائم النافذة.",
+  "tipMainEditDestinations": "تعديل الوجهات",
+  "lblMainDestPick": "اختر وجهة…",
+  "tipMainFolder": "المجلد الذي تذهب إليه التنزيلات",
+  "lblDstCityFolder": "مجلد فرعي لكل مدينة",
+  "msgDstCityFolderHint": "كل بانوراما توضع في مجلد يحمل اسم مدينتها. للعثور على الاسم، يتم إرسال موقعها إلى Photon (بيانات OpenStreetMap). حيث لا توجد مدينة، يوضع الملف في مجلد الوجهة نفسه.",
+  "errPanoCity": "تعذر البحث عن اسم المدينة."
 }

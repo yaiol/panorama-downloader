@@ -63,7 +63,6 @@
   "stPanoRowQueued": "已排入佇列",
   "stPanoRowLooking": "正在分析…",
   "msgPanoCopyright": "圖片歸其所有者和託管服務所有。使用前請查閱其條款。",
-  "errPanoFolder": "請先選擇一個資料夾。",
   "errPanoPattern": "此檔案名稱會導致多張圖片同名：請在其中加入 %p% 或 %i%。",
   "errPanoNotAnId": "不是全景圖ID，且不包含相關連結。",
   "errPanoShortLink": "此短連結未指向全景圖。請貼上街景地點連結或其ID。",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "復原",
   "tipPanoAreaClear": "清除",
   "btnPanoMapNew": "新增",
-  "btnPanoMapAll": "全部"
+  "btnPanoMapAll": "全部",
+  "tabStgDestinations": "目的地",
+  "lblDstName": "名稱",
+  "lblDstPreview": "範例",
+  "btnMngNew": "新增",
+  "btnMngDuplicate": "複製",
+  "btnMngDelete": "刪除",
+  "msgMngReorderHint": "拖曳項目以變更順序。視窗的清單中會使用相同的順序。",
+  "tipMainEditDestinations": "編輯目的地",
+  "lblMainDestPick": "選擇目的地…",
+  "tipMainFolder": "下載檔案存放的資料夾",
+  "lblDstCityFolder": "每個城市一個子資料夾",
+  "msgDstCityFolderHint": "每個全景圖都將放入以其城市命名的資料夾中。為了查找城市名稱，其位置將發送到 Photon (OpenStreetMap 資料)。如果沒有城市，檔案將直接放入目標資料夾。",
+  "errPanoCity": "無法查找城市名稱。"
 }

@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Đã xếp hàng",
   "stPanoRowLooking": "Đang phân tích…",
   "msgPanoCopyright": "Các hình ảnh thuộc về chủ sở hữu của chúng và dịch vụ lưu trữ chúng. Vui lòng kiểm tra các điều khoản của họ trước khi sử dụng.",
-  "errPanoFolder": "Vui lòng chọn một thư mục trước.",
   "errPanoPattern": "Tên tệp này sẽ đặt cùng tên cho nhiều ảnh: hãy thêm %p% hoặc %i% vào đó.",
   "errPanoNotAnId": "Không phải ID panorama và không có liên kết nào chứa nó.",
   "errPanoShortLink": "Liên kết ngắn này không dẫn đến ảnh toàn cảnh. Dán liên kết của một điểm Street View hoặc ID của nó.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Hoàn tác",
   "tipPanoAreaClear": "Xóa",
   "btnPanoMapNew": "Mới",
-  "btnPanoMapAll": "Tất cả"
+  "btnPanoMapAll": "Tất cả",
+  "tabStgDestinations": "Đích",
+  "lblDstName": "Tên",
+  "lblDstPreview": "Ví dụ",
+  "btnMngNew": "Mới",
+  "btnMngDuplicate": "Nhân đôi",
+  "btnMngDelete": "Xóa",
+  "msgMngReorderHint": "Kéo một mục để thay đổi thứ tự. Thứ tự này cũng được sử dụng trong các danh sách của cửa sổ.",
+  "tipMainEditDestinations": "Chỉnh sửa đích",
+  "lblMainDestPick": "Chọn Điểm đến…",
+  "tipMainFolder": "Thư mục chứa các tệp đã tải xuống",
+  "lblDstCityFolder": "Một thư mục con cho mỗi thành phố",
+  "msgDstCityFolderHint": "Mỗi bức ảnh toàn cảnh được đặt vào một thư mục có tên theo thành phố của nó. Để tìm tên, vị trí của nó được gửi đến Photon (dữ liệu OpenStreetMap). Nếu không có thành phố, tệp sẽ được đặt vào thư mục đích.",
+  "errPanoCity": "Không thể tra cứu tên thành phố."
 }

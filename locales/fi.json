@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Jonossa",
   "stPanoRowLooking": "Analysoidaan…",
   "msgPanoCopyright": "Kuvat kuuluvat niiden omistajille ja niitä isännöivälle palvelulle. Tarkista niiden ehdot ennen käyttöä.",
-  "errPanoFolder": "Valitse ensin kansio.",
   "errPanoPattern": "Tämä tiedostonimi antaa saman nimen useille kuville: lisää siihen %p% tai %i%.",
   "errPanoNotAnId": "Ei ole panoraama-ID, eikä sisällä linkkiä sellaiseen.",
   "errPanoShortLink": "Tämä lyhyt linkki ei johda panoraamaan. Liitä Street View -paikan linkki tai sen tunnus.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "Kumoa",
   "tipPanoAreaClear": "Tyhjennä",
   "btnPanoMapNew": "Uudet",
-  "btnPanoMapAll": "Kaikki"
+  "btnPanoMapAll": "Kaikki",
+  "tabStgDestinations": "Kohteet",
+  "lblDstName": "Nimi",
+  "lblDstPreview": "Esimerkki",
+  "btnMngNew": "Uusi",
+  "btnMngDuplicate": "Monista",
+  "btnMngDelete": "Poista",
+  "msgMngReorderHint": "Vedä kohdetta muuttaaksesi järjestystä. Samaa järjestystä käytetään ikkunan luetteloissa.",
+  "tipMainEditDestinations": "Muokkaa kohteita",
+  "lblMainDestPick": "Valitse kohde…",
+  "tipMainFolder": "Kansio, johon lataukset menevät",
+  "lblDstCityFolder": "Alikansio kaupungin mukaan",
+  "msgDstCityFolderHint": "Jokainen panoraama tallennetaan kaupungin mukaan nimettyyn kansioon. Nimen löytämiseksi sen sijainti lähetetään Photonille (OpenStreetMap-tiedot). Jos kaupunkia ei ole, tiedosto menee suoraan kohdekansioon.",
+  "errPanoCity": "Kaupungin nimeä ei voitu hakea."
 }

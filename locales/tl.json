@@ -63,7 +63,6 @@
   "stPanoRowQueued": "Nasa pila",
   "stPanoRowLooking": "Sinusuri…",
   "msgPanoCopyright": "Ang mga larawan ay pag-aari ng kanilang mga may-ari at ng serbisyong nagho-host sa kanila. Suriin ang kanilang mga tuntunin bago mo gamitin ang mga ito.",
-  "errPanoFolder": "Pumili muna ng folder.",
   "errPanoPattern": "Ang pangalan ng file na ito ay nagbibigay ng parehong pangalan sa ilang larawan: ilagay ang %p% o %i% dito.",
   "errPanoNotAnId": "Hindi isang panorama ID, at walang link na mayroon nito.",
   "errPanoShortLink": "Ang maikling link na ito ay hindi humahantong sa isang panorama. Idikit ang link ng isang Street View spot, o ang ID nito.",
@@ -167,5 +166,18 @@
   "tipPanoAreaUndo": "I-undo",
   "tipPanoAreaClear": "I-clear",
   "btnPanoMapNew": "Bago",
-  "btnPanoMapAll": "Lahat"
+  "btnPanoMapAll": "Lahat",
+  "tabStgDestinations": "Mga Destinasyon",
+  "lblDstName": "Pangalan",
+  "lblDstPreview": "Halimbawa",
+  "btnMngNew": "Bago",
+  "btnMngDuplicate": "Doblehin",
+  "btnMngDelete": "Burahin",
+  "msgMngReorderHint": "I-drag ang isang entry upang baguhin ang pagkakasunod-sunod. Ang parehong pagkakasunod-sunod ay ginagamit sa mga listahan ng window.",
+  "tipMainEditDestinations": "I-edit ang mga destinasyon",
+  "lblMainDestPick": "Pumili ng Destinasyon…",
+  "tipMainFolder": "Ang folder kung saan napupunta ang mga download",
+  "lblDstCityFolder": "Isang sub-folder bawat lungsod",
+  "msgDstCityFolderHint": "Ang bawat panorama ay napupunta sa isang folder na pinangalanan ayon sa lungsod nito. Upang mahanap ang pangalan, ang posisyon nito ay ipinapadala sa Photon (data ng OpenStreetMap). Kung walang lungsod, ang file ay napupunta sa mismong destination folder.",
+  "errPanoCity": "Hindi mahanap ang pangalan ng lungsod."
 }
