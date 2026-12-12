@@ -148,6 +148,8 @@ The engine first reads what the service says about a panorama: its size, positio
 
 ## License
 
+Released under the [MIT License](LICENSE).
+
 The map views use [MapLibre GL JS](https://maplibre.org), included under its [BSD 3-Clause licence](app/assets/map/maplibre-gl-LICENSE.txt). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. The Google logo icons are from the Logos set by [Streamline](https://github.com/webalys-hq/streamline-vectors), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Panorama Downloader is not affiliated with or endorsed by Google. The pictures belong to their owners and to the service that hosts them: check its terms before you download or use them.
