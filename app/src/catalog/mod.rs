@@ -18,6 +18,7 @@ mod markdown_renderer;
 mod num;
 mod popover;
 mod stg_view;
+mod stg_backup;
 
 pub use bar_window::UisBarWindow;
 pub use filedrop::LbsDropZone;
@@ -29,3 +30,4 @@ pub use num::UisNum;
 pub use popover::{UisPopAlign, UisPopover};
 pub use news_loader::{UisBtnNews, UisBtnUpdate, UisNewsLoader};
 pub use stg_view::{UisAppTab, UisStgView};
+pub use stg_backup::{UisBackupError, UisStgBackup, file_name, pack, unpack};

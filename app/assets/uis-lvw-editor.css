@@ -9,9 +9,6 @@
 /* The form scrolls by itself and its scrollbar sits on the window's edge: it takes the settings page's right padding
    (.uis-stg-body, 32px) for itself, and its content keeps its width. It is also used alone, as a page with no list. */
 .uis-lvw-edit-form { flex: 1; min-width: 0; margin-right: -32px; padding-right: 32px; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
-.uis-lvw-edit-form > * { max-width: 560px; }
-/* A page that lists long sentences takes the width the page has. */
-.uis-lvw-edit-form.wide, .uis-lvw-edit-form.wide > * { max-width: none; }
 
 /* Inside the form: a field with its button; the chips that insert a name into a field; the worked example. */
 .uis-lvw-edit-row { display: flex; gap: 8px; align-items: center; }

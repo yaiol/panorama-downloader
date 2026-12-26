@@ -12,7 +12,7 @@ use crate::settings::Places;
 use dioxus::prelude::*;
 use dioxus_free_icons::{
     Icon,
-    icons::ld_icons::{LdDownload, LdFolderOpen, LdGlobe, LdMapPin, LdPlus, LdRotateCw, LdSquare, LdX},
+    icons::ld_icons::{LdDownload, LdFolderOpen, LdGlobe, LdMapPin, LdPlus, LdRotateCw, LdSquare, LdTrash2, LdX},
 };
 use engine::job::{Options, Progress, Snapshot, Stage};
 use engine::net::Net;
@@ -81,6 +81,24 @@ impl ListState {
         state
     }
 
+    /// Every row, as the list holds it now.
+    pub fn entries(self) -> Vec<Entry> {
+        self.rows.peek().clone()
+    }
+
+    /// Put these rows in place of the list (an import; not while a download runs). Each takes a new number, so a
+    /// lookup still under way cannot answer into one of them.
+    pub fn replace(mut self, mut new: Vec<Entry>) {
+        let mut next = *self.next_id.peek();
+        for row in &mut new {
+            row.id = next;
+            next += 1;
+        }
+        self.next_id.set(next);
+        self.rows.set(new);
+        self.message.set(String::new());
+    }
+
     pub fn busy(self) -> bool {
         (self.running)()
     }
@@ -136,6 +154,12 @@ impl ListState {
         self.add(found.iter().map(Entry::found).collect());
     }
 
+    /// Whether the list already has this found panorama.
+    pub fn has(self, found: &Found) -> bool {
+        let entry = Entry::found(found);
+        self.rows.read().iter().any(|r| r.same(&entry))
+    }
+
     /// The header's +: add every panorama named in the text on the clipboard.
     fn paste(mut self, lang: &str) {
         let text = arboard::Clipboard::new().and_then(|mut c| c.get_text()).unwrap_or_default();
@@ -181,16 +205,23 @@ impl ListState {
         self.rows.write().retain(|r| r.id != id);
     }
 
+    /// Empty the list, except the rows of the running download: they stay until it is done with them.
+    fn remove_all(mut self) {
+        let keep: Vec<u64> = self.rows.peek().iter().map(|r| r.id).filter(|id| self.pending(*id)).collect();
+        self.rows.write().retain(|r| keep.contains(&r.id));
+    }
+
     fn remove_saved(mut self) {
         self.rows.write().retain(|r| r.saved().is_none());
     }
 }
 
-/// The header's buttons of this view: add from the clipboard, remove the downloaded rows, then download (stop, while
+/// The header's buttons of this view: add from the clipboard, remove the downloaded rows, remove every row, then download (stop, while
 /// a download runs).
 #[component]
 pub fn ListButtons(lang: String, list: ListState, options: Signal<Options>, places: Signal<Places>) -> Element {
-    let (add, clear) = (i18n::t(&lang, "tipPanoListAdd"), i18n::t(&lang, "tipPanoListClear"));
+    let (add, clear, clear_all) = (i18n::t(&lang, "tipPanoListAdd"), i18n::t(&lang, "tipPanoListClear"), i18n::t(&lang, "tipPanoListClearAll"));
+    let any_rows = !list.rows.read().is_empty();
     let (download, stop) = (i18n::t(&lang, "btnPanoDownload"), i18n::t(&lang, "btnPanoStop"));
     let any_saved = list.rows.read().iter().any(|r| r.saved().is_some());
     let wanted: Vec<u64> = list.rows.read().iter().filter(|r| r.wanted()).map(|r| r.id).collect();
@@ -215,6 +246,14 @@ pub fn ListButtons(lang: String, list: ListState, options: Signal<Options>, plac
                 disabled: !any_saved,
                 onclick: move |_| list.remove_saved(),
                 UisIcoBrushCleaning {}
+            }
+            button {
+                class: "uis-btn ico",
+                title: "{clear_all}",
+                "aria-label": "{clear_all}",
+                disabled: !any_rows,
+                onclick: move |_| list.remove_all(),
+                Icon { width: 14, height: 14, icon: LdTrash2 }
             }
         }
         if list.busy() {

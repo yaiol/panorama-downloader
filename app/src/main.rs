@@ -4,6 +4,7 @@
 //   translate, sort and audit every language with the i18n scripts. Never paste translations by hand.
 
 mod area_view;
+mod backup;
 mod catalog;
 mod google;
 mod i18n;
@@ -199,6 +200,9 @@ fn App() -> Element {
         ));
     });
 
+    // An import chooses the search density too.
+    let imported = area.clone();
+
     // Every change persists immediately, so leaving the settings page is plain navigation.
     let searched = area.clone();
     use_effect(move || settings::save(&Settings { lang: lang(), theme: theme(), options: options(), places: places(), search: searched.chosen_density() }));
@@ -208,7 +212,6 @@ fn App() -> Element {
     let tip_help = t("tipHdrHelp");
     let tip_settings = t("tipHdrSettings");
     let (tip_minimize, tip_maximize, tip_restore, tip_close) = (t("tipWinMinimize"), t("tipWinMaximize"), t("tipWinRestore"), t("tipWinClose"));
-    let lbl_news = t("lblStgGeneralNews");
     let tab_destinations = t("tabStgDestinations");
 
     let version = app_version_build();
@@ -306,20 +309,20 @@ fn App() -> Element {
                         on_set_lang: move |l| lang.set(l),
                         on_set_theme: move |th| theme.set(th),
                         on_close: move |_| settings_open.set(false),
-                        general_extra: Some(rsx! {
-                            div { class: "uis-fld-labelled divider",
-                                label { class: "uis-chk-lbl",
-                                    input {
-                                        r#type: "checkbox",
-                                        class: "uis-chk-box",
-                                        checked: news_on(),
-                                        onchange: move |e| {
-                                            news::set_enabled(e.checked());
-                                            news_on.set(e.checked());
-                                        },
-                                    }
-                                    "{lbl_news}"
-                                }
+                        news: Some(news_on()),
+                        on_set_news: move |on| {
+                            news::set_enabled(on);
+                            news_on.set(on);
+                        },
+                        backup: Some(rsx! {
+                            backup::BackupSetting {
+                                lang,
+                                theme,
+                                options,
+                                places,
+                                search: area.chosen_density(),
+                                on_search: move |chosen| imported.choose_density(chosen),
+                                list,
                             }
                         }),
                         app_tabs: vec![

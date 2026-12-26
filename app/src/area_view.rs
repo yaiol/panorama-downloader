@@ -12,7 +12,7 @@ use crate::view::error_text;
 use dioxus::prelude::*;
 use dioxus_free_icons::{
     Icon,
-    icons::ld_icons::{LdGlobe, LdListPlus,LdMap, LdMapPin, LdPersonStanding, LdSearch, LdSquare, LdX},
+    icons::ld_icons::{LdCheck, LdGlobe, LdListPlus, LdMap, LdMapPin, LdPersonStanding, LdSearch, LdSquare, LdX},
 };
 use engine::account;
 use engine::area::{Area, AreaError, Density, Point};
@@ -55,8 +55,8 @@ pub struct AreaState {
     pending: Signal<Option<(Area, SearchOptions)>>,
     /// The rows the user dropped from the results.
     hidden: Signal<Vec<String>>,
-    /// The downloadable rows whose box the user unticked: "Add N" leaves them out.
-    skipped: Signal<Vec<String>>,
+    /// The downloadable rows whose box the user ticked: "Add N" adds them. None is ticked at first.
+    picked: Signal<Vec<String>>,
     /// Whether a Google account is signed in.
     signed: Signal<bool>,
     /// The signed-in account's picture (a `data:` address), once it has been had.
@@ -90,7 +90,7 @@ impl AreaState {
             abort: use_signal(|| Arc::new(AtomicBool::new(false))),
             pending: use_signal(|| None),
             hidden: use_signal(Vec::new),
-            skipped: use_signal(Vec::new),
+            picked: use_signal(Vec::new),
             signed: use_signal(google::signed_in),
             picture: use_signal(|| None),
         };
@@ -160,6 +160,14 @@ impl AreaState {
         SearchDensity { density: (self.density)(), custom: (self.custom)(), distance_m: (self.distance)() }
     }
 
+    /// Choose the density, as an import does.
+    pub fn choose_density(&self, chosen: SearchDensity) {
+        let (mut density, mut custom, mut distance) = (self.density, self.custom, self.distance);
+        density.set(chosen.density);
+        custom.set(chosen.custom);
+        distance.set(chosen.distance_m);
+    }
+
     /// Search the drawn area. Nothing happens while a search runs.
     fn start(mut self, lang: &str) {
         if *self.running.peek() {
@@ -179,7 +187,7 @@ impl AreaState {
         }
         self.message.set(String::new());
         self.hidden.set(Vec::new());
-        self.skipped.set(Vec::new());
+        self.picked.set(Vec::new());
         let opts = SearchOptions { step_m: step, keep_outside: *self.outside.peek(), delay: SEARCH_DELAY };
         self.abort.set(Arc::new(AtomicBool::new(false)));
         self.pending.set(Some((area, opts)));
@@ -276,9 +284,9 @@ fn density_value(d: Density) -> &'static str {
 }
 
 /// One found panorama: its small picture (a larger one while the pointer is on it), day, place and id, and the buttons to
-/// look at it (360°, Street View, the map) or drop it.
+/// add it to the list, look at it (360°, Street View, the map) or drop it.
 #[component]
-fn FoundRow(lang: String, f: Found, preview: Signal<Option<Found>>, pano: Pano, hidden: Signal<Vec<String>>, skipped: Signal<Vec<String>>) -> Element {
+fn FoundRow(lang: String, f: Found, list: ListState, preview: Signal<Option<Found>>, pano: Pano, hidden: Signal<Vec<String>>, picked: Signal<Vec<String>>) -> Element {
     let t = |key: &str| i18n::t(&lang, key);
     let place = f.at.map(|p| format!("{:.6}, {:.6}", p.lat, p.lng));
     let title = [f.date.clone(), place].into_iter().flatten().collect::<Vec<_>>().join("  ·  ");
@@ -286,7 +294,10 @@ fn FoundRow(lang: String, f: Found, preview: Signal<Option<Found>>, pano: Pano, 
     let view_url = format!("https://www.google.com/maps/@?api=1&map_action=pano&pano={}", f.pano_id);
     let map_url = f.at.map(|p| format!("https://www.google.com/maps/search/?api=1&query={:.6},{:.6}", p.lat, p.lng));
     let (shown, gone, mine, to_view) = (f.clone(), f.pano_id.clone(), f.pano_id.clone(), f.clone());
-    let ticked = !skipped.read().contains(&f.pano_id);
+    let ticked = picked.read().contains(&f.pano_id);
+    let listed = list.has(&f);
+    let to_add = f.clone();
+    let add_tip = if listed { t("tipPanoRowAdded") } else { t("tipPanoRowAdd") };
     rsx! {
         div { class: if f.downloadable { "pn-row ok" } else { "pn-row" },
             if f.downloadable {
@@ -295,9 +306,9 @@ fn FoundRow(lang: String, f: Found, preview: Signal<Option<Found>>, pano: Pano, 
                     class: "uis-chk-box",
                     checked: ticked,
                     onchange: move |e| {
-                        let mut list = skipped.write();
+                        let mut list = picked.write();
                         list.retain(|id| id != &mine);
-                        if !e.checked() {
+                        if e.checked() {
                             list.push(mine.clone());
                         }
                     },
@@ -320,6 +331,18 @@ fn FoundRow(lang: String, f: Found, preview: Signal<Option<Found>>, pano: Pano, 
                 div { class: "pn-row-sub", "{sub}" }
             }
             if f.downloadable {
+                button {
+                    class: "pn-row-btn",
+                    title: "{add_tip}",
+                    "aria-label": "{add_tip}",
+                    disabled: listed,
+                    onclick: move |_| list.add_found(std::slice::from_ref(&to_add)),
+                    if listed {
+                        Icon { width: 16, height: 16, icon: LdCheck }
+                    } else {
+                        Icon { width: 16, height: 16, icon: LdListPlus }
+                    }
+                }
                 button {
                     class: "pn-row-btn",
                     title: "{t(\"tipPanoViewer\")}",
@@ -363,7 +386,7 @@ fn FoundRow(lang: String, f: Found, preview: Signal<Option<Found>>, pano: Pano, 
 
 #[component]
 pub fn AreaView(lang: String, state: AreaState, list: ListState, pano: Pano, on_added: EventHandler<()>) -> Element {
-    let AreaState { corners, path, streets, mut width, mut density, mut custom, mut distance, mut outside, mut show_google, mut show_user, snap, running, message, hidden, mut skipped, signed, .. } = state;
+    let AreaState { corners, path, streets, mut width, mut density, mut custom, mut distance, mut outside, mut show_google, mut show_user, snap, running, message, hidden, mut picked, signed, .. } = state;
     let t = |key: &str| i18n::t(&lang, key);
     let busy = running();
     let s = snap();
@@ -391,7 +414,7 @@ pub fn AreaView(lang: String, state: AreaState, list: ListState, pano: Pano, on_
     };
 
     // What "Add N" adds, and the N: the ticked results on screen. A result the Show chips hide is not added.
-    let ticked: Vec<Found> = rows.iter().filter(|f| f.downloadable && !skipped.read().contains(&f.pano_id)).cloned().collect();
+    let ticked: Vec<Found> = rows.iter().filter(|f| f.downloadable && picked.read().contains(&f.pano_id)).cloned().collect();
     let addable = ticked.len();
     let add = move |_| {
         list.add_found(&ticked);
@@ -518,13 +541,15 @@ pub fn AreaView(lang: String, state: AreaState, list: ListState, pano: Pano, on_
                             Icon { width: 14, height: 14, icon: LdListPlus }
                             "{add_label}"
                         }
-                        button { class: "uis-btn", onclick: move |_| skipped.set(Vec::new()), "{t(\"btnPanoSelectAll\")}" }
+                        button { class: "uis-btn", onclick: {
+                                let all: Vec<String> = rows.iter().filter(|f| f.downloadable).map(|f| f.pano_id.clone()).collect();
+                                move |_| picked.set(all.clone())
+                            },
+                            "{t(\"btnPanoSelectAll\")}"
+                        }
                         button {
                             class: "uis-btn",
-                            onclick: {
-                                let all: Vec<String> = rows.iter().filter(|f| f.downloadable).map(|f| f.pano_id.clone()).collect();
-                                move |_| skipped.set(all.clone())
-                            },
+                            onclick: move |_| picked.set(Vec::new()),
                             "{t(\"btnPanoSelectNone\")}"
                         }
                     }
@@ -567,7 +592,7 @@ pub fn AreaView(lang: String, state: AreaState, list: ListState, pano: Pano, on_
             if !rows.is_empty() {
                 div { class: "pn-found",
                     for f in rows.iter() {
-                        FoundRow { key: "{f.pano_id}", lang: lang.clone(), f: f.clone(), preview, pano, hidden, skipped }
+                        FoundRow { key: "{f.pano_id}", lang: lang.clone(), f: f.clone(), list, preview, pano, hidden, picked }
                     }
                 }
             }

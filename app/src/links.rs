@@ -71,11 +71,26 @@ pub fn save(rows: &[Entry]) {
     }
 }
 
+/// The rows as an export holds them: what `links.json` holds.
+pub fn to_value(rows: &[Entry]) -> Option<serde_json::Value> {
+    serde_json::to_value(rows.iter().map(keep).collect::<Vec<_>>()).ok()
+}
+
+/// The rows an export brings, numbered from 0; `None` when they cannot be read.
+pub fn from_value(value: &serde_json::Value) -> Option<Vec<Entry>> {
+    let kept: Vec<Kept> = serde_json::from_value(value.clone()).ok()?;
+    Some(numbered(kept))
+}
+
+fn numbered(kept: Vec<Kept>) -> Vec<Entry> {
+    (0..).zip(kept.into_iter().filter(|k| !k.line.is_empty())).map(|(id, k)| restore(id, k)).collect()
+}
+
 /// A file that is missing or cannot be read is an empty list, never an error.
 fn load_from(path: &Path) -> Vec<Entry> {
     let Ok(text) = fs::read_to_string(path) else { return Vec::new() };
     let kept: Vec<Kept> = serde_json::from_str(&text).unwrap_or_default();
-    (0..).zip(kept.into_iter().filter(|k| !k.line.is_empty())).map(|(id, k)| restore(id, k)).collect()
+    numbered(kept)
 }
 
 /// An unchanged list is not written again.

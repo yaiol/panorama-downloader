@@ -162,8 +162,9 @@ fn load_from(path: &Path) -> Settings {
     fs::read_to_string(path).ok().and_then(|text| parse(&text)).unwrap_or_default()
 }
 
-fn parse(text: &str) -> Option<Settings> {
-    let value: serde_json::Value = serde_json::from_str(text).ok()?;
+/// The settings a settings file holds, brought up to date; `None` when it is not one (an import then changes nothing).
+pub fn parse(text: &str) -> Option<Settings> {
+    let value: serde_json::Value = serde_json::from_str(text).ok().filter(serde_json::Value::is_object)?;
     let mut settings: Settings = serde_json::from_value(value.clone()).ok()?;
     // A file from before destinations held ONE folder and ONE file name: they become the first destination.
     if value.get("destinations").is_none() {

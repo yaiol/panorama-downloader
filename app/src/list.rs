@@ -80,7 +80,7 @@ impl Entry {
     }
 
     /// The same panorama as `other`.
-    fn same(&self, other: &Entry) -> bool {
+    pub fn same(&self, other: &Entry) -> bool {
         self.line == other.line || (self.pano_id.is_some() && self.pano_id == other.pano_id)
     }
 

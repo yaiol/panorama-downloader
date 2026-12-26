@@ -59,7 +59,8 @@ body {
 .pn-found { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-height: 120px; overflow-y: auto; padding-right: 4px; }
 .pn-row-thumb { flex: none; width: 80px; height: 64px; object-fit: cover; border-radius: 4px; background-color: color-mix(in srgb, currentColor 8%, transparent); }
 .pn-row-btn { display: flex; flex: none; padding: 6px; border: 0; border-radius: 6px; background: transparent; color: var(--uis-text-dim); cursor: pointer; }
-.pn-row-btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); color: var(--uis-text, inherit); }
+.pn-row-btn:disabled { cursor: default; color: var(--uis-accent); background: transparent; }
+.pn-row-btn:not(:disabled):hover { background: color-mix(in srgb, currentColor 14%, transparent); color: var(--uis-text, inherit); }
 /* The larger picture of the row under the pointer, in a lower corner where it never covers the small one that opened
    it: on the left in the search (over the map), on the right where the small pictures are on the left (the list, and the
    search's one-column layout). */
@@ -72,8 +73,7 @@ body {
 .pn-note { color: var(--uis-text-mute); font-size: 12px; margin: 8px 0 0; }
 /* The signed-in account's picture, in the header's button in place of the Google mark. */
 .pn-account { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
-.pn-options { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
-.pn-options-title { margin: 0 0 2px; font-size: 14px; }
+.pn-options { display: flex; flex-direction: column; gap: 6px; padding: 14px; }
 
 /* The 360° viewer: a view of the app, filling the whole content area under the header (the settings page opens above it). */
 /* It is dark in both themes: the colour roles its buttons and its empty state read are set here, for the dark. */

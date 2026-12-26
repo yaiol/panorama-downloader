@@ -151,9 +151,8 @@ pub fn View(lang: String, options: Signal<Options>, mut places: Signal<Places>, 
             }
             // The download settings belong to the download, which is on the list: the other views show none of them.
             if tab() == Tab::List {
-            div { class: "uis-pnl pn-options",
-                h3 { class: "pn-options-title", "{t(\"ttlPanoOptions\")}" }
-                UisFldLabelled { compact: true, label: t("lblPanoFolder"), title: folder_tip.clone(),
+            div { class: "uis-pnl pn-options uis-cmp-panel uis-cmp-fit",
+                UisFldLabelled { compact: true, label: t("lblWorkDestination"), title: folder_tip.clone(),
                     select {
                         class: "uis-ddn-std",
                         title: "{folder_tip}",
@@ -196,7 +195,7 @@ pub fn View(lang: String, options: Signal<Options>, mut places: Signal<Places>, 
                         Icon { width: 14, height: 14, icon: LdFolder }
                     }
                 }
-                UisFldLabelled { label: t("lblPanoSize"),
+                UisFldLabelled { label: t("lblPanoSize"), compact: true,
                     select {
                         class: "uis-ddn-std",
                         disabled: busy,
